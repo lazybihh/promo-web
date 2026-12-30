@@ -1,7 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
-import {toSlide,welcomeSlide} from '../data/site'
+import {toSlide,welcomeSlide} from '../shared/site'
 import {api} from './api'
-import './DraftView.css'
 
 // A saved draft, full screen. The data comes from the signed-in API, never from a public address.
 export default function DraftView(){
@@ -21,5 +20,5 @@ export default function DraftView(){
   return ()=>removeEventListener('message',ready)
  },[message])
  if(error)return <p role="alert">{error}</p>
- return <iframe className="draftview" ref={frame} title="Draft preview" src="/admin#preview"/>
+ return <iframe className="draftview" ref={frame} title="Draft preview" src="/admin#preview" style={{position:'fixed',inset:0,width:'100%',height:'100%',border:0}}/>
 }

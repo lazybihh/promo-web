@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 import {Website} from './db.js'
-import {toSlide} from '../src/data/site.js'
+import {toSlide} from '../src/shared/site.js'
 
 const data=resolve(process.env.DATA_DIR||'data')
 export const media=resolve(data,'media'),thumbs=resolve(data,'thumbs')

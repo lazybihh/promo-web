@@ -1,7 +1,7 @@
 // Saves full-length homepage captures. Run only for sites you have permission to show.
 // npm i -D playwright && npx playwright install chromium && npm run capture -- genzes webmok multiclout-jobs
 import { chromium, devices } from 'playwright'
-import { slides } from '../src/data/projects.js'
+import { slides } from '../src/shared/projects.js'
 const ids = process.argv.slice(2)
 if (!ids.length) throw new Error('Name the sites you are authorised to capture, e.g. npm run capture -- genzes webmok multiclout-jobs')
 const browser = await chromium.launch()

@@ -1,6 +1,5 @@
 import {useState} from 'react'
 import {api} from './api'
-import './Login.css'
 
 export default function Login({done}){
  const [error,setError]=useState(''),[busy,setBusy]=useState(false)

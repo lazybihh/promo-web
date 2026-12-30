@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
 import bcrypt from 'bcryptjs'
-import {slides} from '../src/data/projects.js'
+import {slides} from '../src/shared/projects.js'
 import {blank,clean,welcomeDefaults,settingsDefaults} from './validate.js'
 
 const model=(name,shape)=>mongoose.model(name,new mongoose.Schema(shape,{minimize:false}))

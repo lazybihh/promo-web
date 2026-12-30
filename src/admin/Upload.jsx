@@ -1,5 +1,4 @@
 import {useEffect,useState} from 'react'
-import './Upload.css'
 
 const kinds={desktop:['Desktop screenshot',1350,0,'1600 px wide or more'],mobile:['Mobile screenshot',780,0,'780 px wide or more'],logo:['Website logo',128,128,'at least 128 × 128 px'],favicon:['Navigation favicon',64,64,'square, at least 64 × 64 px']}
 export default function Upload({kind,value,set}){

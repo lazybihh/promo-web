@@ -1,7 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {api,upload} from './api'
 import Upload from './Upload'
-import './Editor.css'
 
 export default function Settings({record,back,onSaved}){
  const [config,setConfig]=useState(record.config)

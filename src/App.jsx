@@ -1,12 +1,11 @@
 import DetailsPage from './details/DetailsPage'
-import {guides} from './details/copy'
+import {guides} from './details/content'
 import Dock from './components/Dock'
 import { useLayoutEffect, useCallback, useEffect, useRef, useState, useMemo } from 'react'
-import gsap from 'gsap'
 import {transition,useSceneCache} from './showMotion'
-import { slides as all } from './data/projects'
-import {toSlide, welcomeSlide} from './data/site'
-import {withTheme} from './config/backgroundDefaults'
+import { slides as all } from './shared/projects'
+import {toSlide, welcomeSlide} from './shared/site'
+import {withTheme} from './themes/presets'
 import { layouts } from './layouts'
 import './App.css'
 
@@ -26,7 +25,7 @@ export default function App({choices=EMPTY,initial=0,overrides=EMPTY}) {
 
   const cached=useSceneCache(active,slides.length,details,root)
   useLayoutEffect(()=>()=>animation.current?.(),[])
-  useLayoutEffect(()=>{gsap.set(track.current,{xPercent:-100*initial})},[initial])
+  useLayoutEffect(()=>{if(track.current)track.current.style.transform='translateX(-'+100*initial+'%)'},[initial])
   const go = useCallback((to, direct = false) => {
     const next = Math.max(0, Math.min(slides.length - 1, to))
     if (next === current.current) return
@@ -42,7 +41,7 @@ export default function App({choices=EMPTY,initial=0,overrides=EMPTY}) {
       delete root.current.dataset.moving
       root.current.dispatchEvent(new Event('slideSettled'))
     }
-    gsap.set(track.current,{xPercent:-100*next})
+    track.current.style.transform='translateX(-'+100*next+'%)'
     if(still() || !track.current.animate)finish()
     else {
       root.current.dataset.moving='true'

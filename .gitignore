@@ -2,4 +2,8 @@
 /node_modules/
 /dist/
 /dist-admin/
+/dist-standalone/
+/themes-only/
+/gallery/
+/devices/
 /data/

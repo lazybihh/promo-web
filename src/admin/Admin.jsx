@@ -5,7 +5,7 @@ import {ArrowUpRight} from 'lucide-react'
 import Websites from './Websites'
 import Editor from './Editor'
 import Settings from './Settings'
-import './Admin.css'
+import './admin.css'
 
 export default function Admin(){
  const [site,open]=useState(null),[settings,openSettings]=useState(null)

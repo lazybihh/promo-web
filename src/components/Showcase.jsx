@@ -1,4 +1,4 @@
-import Background from './backgrounds/BackgroundRenderer'
+import Background from '../themes/Background'
 import Information from '../information/Information'
 import Devices from './Devices'
 import './Showcase.css'

@@ -1,9 +1,8 @@
 import {useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource/dm-sans/latin-600.css'
-import {themes} from '../config/backgroundRegistry'
-import {defaults} from '../config/backgroundDefaults'
-import Background from '../components/backgrounds/BackgroundRenderer'
+import {themes, defaults} from '../themes/presets'
+import Background from '../themes/Background'
 import './ThemesOnly.css'
 const ids=Object.keys(themes)
 function Review(){

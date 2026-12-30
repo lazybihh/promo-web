@@ -1,10 +1,10 @@
 import {useRef,useEffect,useMemo} from 'react'
-import Background from '../components/backgrounds/BackgroundRenderer'
+import Background from '../themes/Background'
 import {palette} from '../information/settings'
-import {guides} from './copy'
-import {defaults} from '../config/backgroundDefaults'
-import {sites as profiles} from './data'
-import Detail from './Layouts'
+import {guides} from './content'
+import {defaults} from '../themes/presets'
+import {sites as profiles} from './content'
+import DetailView from './DetailView'
 import './style.css'
 const channels=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
 const luminance=h=>channels(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)
@@ -15,7 +15,7 @@ function readable(accent,bg,ink){
   for(let k=.1;contrast(c,bg)<5&&k<=1;k+=.1) c='#'+channels(accent).map((v,i)=>Math.round(v+(channels(ink)[i]-v)*k).toString(16).padStart(2,'0')).join('')
   return c
 }
-export default function DetailsPage({ id, sites, close, layout, children }) {
+export default function DetailsPage({ id, sites, close }) {
   const ref = useRef()
   useEffect(() => {
     const el = ref.current
@@ -41,9 +41,8 @@ export default function DetailsPage({ id, sites, close, layout, children }) {
         }
       }}
     >
-      {children}
       <div className="bg"><Background id={site.background} active /></div>
-      <Detail key={id} s={profile} layout={layout??guides[id].layout} back={close}/>
+      <DetailView key={id} s={profile} layout={guides[id].layout} back={close}/>
     </dialog>
   )
 }

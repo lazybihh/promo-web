@@ -1,8 +1,7 @@
 import {useState,useEffect} from 'react'
-import {defaults} from '../config/backgroundDefaults'
-import {themes} from '../config/backgroundRegistry'
-import {slides} from '../data/projects'
-import Background from '../components/backgrounds/BackgroundRenderer'
+import {defaults, themes} from '../themes/presets'
+import {slides} from '../shared/projects'
+import Background from '../themes/Background'
 import App from '../App'
 import './lab.css'
 

@@ -1,6 +1,14 @@
-// Register a new layout here, then set `layout` on any slide in data/projects.js.
+// Register a new layout here, then set `layout` on any slide in shared/projects.js.
+// Arch, Layers and Pedestal share Showcase and differ only by their CSS class.
+import { createElement } from 'react'
 import Welcome from './Welcome'
-import Arch from './Arch'
-import Layers from './Layers'
-import Pedestal from './Pedestal'
-export const layouts = { welcome: Welcome, arch: Arch, layers: Layers, pedestal: Pedestal }
+import Showcase from '../components/Showcase'
+
+const variant = name => props => createElement(Showcase, { ...props, variant: name })
+
+export const layouts = {
+  welcome: Welcome,
+  arch: variant('arch'),
+  layers: variant('layers'),
+  pedestal: variant('pedestal')
+}

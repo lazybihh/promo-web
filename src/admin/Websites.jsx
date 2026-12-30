@@ -1,8 +1,7 @@
 import {useState} from 'react'
 import {Pencil,Eye,Plus,ArrowLeft,ArrowRight} from 'lucide-react'
-import {themes} from '../config/backgroundRegistry'
+import {themes} from '../themes/presets'
 import {api} from './api'
-import './Websites.css'
 
 const status=w=>!w.visible?'Unpublished':JSON.stringify(w.draft)===JSON.stringify(w.published)?'Published':'Published, with draft changes'
 const filters={All:()=>true,Published:w=>w.visible,Unpublished:w=>!w.visible}
