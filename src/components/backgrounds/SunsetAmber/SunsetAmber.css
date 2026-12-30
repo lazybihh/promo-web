@@ -1,0 +1,1 @@
+.SunsetAmber i{position:absolute;border:1px solid var(--line);opacity:calc(.64 - var(--i)*.046);inset:calc(8% - var(--i)*3%);border-radius:8%;transform:rotate(32deg) skew(-19deg) scale(.78)}

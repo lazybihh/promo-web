@@ -1,0 +1,5 @@
+.I02{--size:12cqw;--weight:600;backdrop-filter:blur(18px);background-image:linear-gradient(125deg,#ffffff15,transparent 58%)}
+.I02 .i-features{display:flex;flex-wrap:wrap;gap:6px}
+.I02 .i-features li{font-size:.79em;padding:5px 9px;border:1px solid var(--line);border-radius:24px}
+.I02 .i-features svg{display:none}
+.I02 .i-social{padding-top:10px;border-top:1px solid var(--line)}

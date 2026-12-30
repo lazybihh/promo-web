@@ -1,0 +1,23 @@
+.welcome { position: relative; height: 100%; display: flex; align-items: center; padding: 0 7vw }
+.welcome > div:not(.scene) { position: relative; display: grid; gap: 3.5vh; justify-items: start; max-width: 50vw }
+.welcome h1 { font-size: clamp(2.8rem, min(5.8vw, 12vh), 8rem) }
+.welcome div p { max-width: 38ch; font-size: clamp(1rem, 1.35vw, 1.25rem) }
+.welcome .brand { position: absolute; top: 5vh; left: 7vw; font: 500 1.8rem 'Bodoni Moda', serif; z-index: 1 }
+@media (max-aspect-ratio: 1/1) { .welcome { align-items: flex-end; padding-bottom: 90px } .welcome > div:not(.scene) { max-width: 100% } }
+.welcome .brand { display: flex; align-items: center; gap: 12px }
+.brand svg { color: var(--accent) }
+.anchor { position: absolute; width: min(34vw, 62vh); height: 8px; right: 5vw; bottom: 17vh }
+@media (max-aspect-ratio: 1/1) { .anchor { width: min(72vw, 34vh); right: 0; left: 0; margin: auto; bottom: auto; top: 44vh } }
+
+@media (orientation: landscape) {
+  .welcome .art {
+    mask-image: linear-gradient(to right, transparent 43%, #0002 54%, black 61%);
+  }
+}
+
+.welcome h1,.welcome .brand{color:var(--welcome-heading,var(--ink));overflow-wrap:anywhere}
+.welcome div p{color:var(--welcome-body,var(--ink));overflow-wrap:anywhere}
+.welcome .socialLinks{color:var(--welcome-social,var(--ink))}
+.welcome .brand img{width:38px;height:38px;object-fit:contain}
+.welcome > div:not(.scene){max-height:calc(100% - 190px);overflow:auto;scrollbar-width:thin}
+@media(max-height:520px) and (orientation:landscape){.welcome > div:not(.scene){max-height:calc(100% - 104px)}}

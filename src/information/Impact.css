@@ -1,0 +1,5 @@
+.I04{--weight:800;--size:16cqw}
+.I04 .i-row b{letter-spacing:.08em;font-size:.87em}
+.I04 .i-cat{border-left:1px solid var(--line);padding-left:12px}
+.I04 h2{white-space:pre-line;text-wrap:balance}
+.I04 .i-row{align-items:center}

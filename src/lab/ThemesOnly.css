@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{margin:0;font:600 16px 'DM Sans',sans-serif;overflow:hidden}
+main{position:relative;height:100dvh;touch-action:pan-y;user-select:none}
+.scene{position:absolute;inset:0;pointer-events:none}
+header{position:absolute;top:4%;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:6px}
+header div{display:flex;align-items:center;gap:10px;font-size:clamp(14px,2vw,22px);letter-spacing:-.03em}
+header span{font-size:13px;letter-spacing:.08em;border-right:1px solid currentColor;padding-right:12px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header button,nav{background:color-mix(in srgb,var(--base) 74%,transparent);border:1px solid color-mix(in srgb,currentColor 24%,transparent);backdrop-filter:blur(15px);border-radius:28px}
+header button{padding:10px 15px;font-size:12px;white-space:nowrap}
+nav{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;padding:6px;max-width:96vw}
+nav button{display:grid;place-items:center;gap:4px;font-size:11px;width:clamp(28px,7.5vw,60px);min-width:0;padding:5px 0;border-radius:18px}
+nav i{width:clamp(20px,4vw,30px);aspect-ratio:1;border:1px solid #fff7;border-radius:50%}
+nav button[aria-pressed=true] i{outline:2px solid currentColor;outline-offset:2px}
+nav button:is(:first-child,:last-child){font-size:20px}
+button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+@media(max-width:500px){header div{font-size:13px;gap:5px}header span{padding-right:5px}header button{padding:8px;font-size:11px}}
+@media(prefers-reduced-motion:no-preference){main .scene{animation:revealTheme .45s ease-out}@keyframes revealTheme{from{opacity:.2}to{opacity:1}}}

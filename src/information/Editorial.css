@@ -1,0 +1,4 @@
+.I01{--face:'Bodoni Moda';--weight:500;--size:17cqw}
+.I01 .i-cat:before{content:'';width:3em;height:1px;background:currentColor}
+.I01 .i-script{font:italic 500 clamp(19px,6cqw,34px)/1.1 'Bodoni Moda';color:var(--i-highlight);margin-top:-.2em}
+.I01 .i-social{border-top:1px solid var(--line);padding-top:12px}

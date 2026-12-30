@@ -1,0 +1,3 @@
+.show.layers { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) }
+.layers .info { grid-area: 1/2 }
+.layers .stage { grid-area: 1/1 }

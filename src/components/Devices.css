@@ -1,0 +1,124 @@
+.devices{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) 40px;place-items:center;position:relative}
+.pair{position:relative;width:min(98cqw,calc((100cqh - 54px)*1.50));aspect-ratio:1/.64;container-type:inline-size}
+.frame{--r:2cqw;--rim:max(2px,.62cqw);position:absolute;border-radius:var(--r);padding:var(--rim);
+ background:linear-gradient(145deg,#484951,#111116 35%,#090a0c 70%,#363640);
+ box-shadow:0 0 0 1px #0c0b1326,0 1px 0 1px #151520,0 2cqw 3.5cqw -1.2cqw #08041b70,0 .45cqw .95cqw -.2cqw #07081540}
+.frame:before{content:'';position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;border:1px solid #ffffff80;border-bottom-color:#ffffff36}
+.frame.mobile{--r:3.2cqw;z-index:2}
+.screen{width:100%;background:#10111b;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;aspect-ratio:1350/805;border-radius:calc(var(--r) - var(--rim));cursor:zoom-in;container-type:inline-size}
+.mobile .screen{aspect-ratio:390/844}
+.screen img,.reading img{width:100%;display:block}
+.cover{display:grid;place-content:center;justify-items:center;gap:4%;text-align:center;height:100%;background:radial-gradient(ellipse at 110% 10%,#00cfcb99,transparent 54%),linear-gradient(140deg,#082d5a,#0d75a0 55%,#032349);color:white}
+.cover.genzes{background:radial-gradient(ellipse at 70% 110%,#e52c94,transparent 52%),radial-gradient(ellipse at -10% 10%,#4c4df6,transparent 55%),#080513}
+.cover.multiclout-jobs{background:linear-gradient(145deg,#fff,#e3f5ff 55%,#7fd3cb);color:#082446}
+.cover strong{font-size:clamp(12px,7cqw,50px);letter-spacing:-.05em}
+.cover span{font-size:clamp(7px,2.6cqw,15px);opacity:.85}
+.mobile .cover strong{font-size:12cqw}.mobile .cover span{font-size:7cqw}
+/* Each composition uses a 100 by 64 stage. */
+.D01 .desktop{width:83%;left:0;top:7%}
+.D01 .mobile{width:22%;right:0;bottom:6%}
+.D02 .desktop{width:80.5%;left:0;bottom:6%;transform:perspective(205cqw) rotateY(5deg) rotateZ(-1.8deg)}
+.D02 .mobile{width:22%;right:0;top:5%;transform:rotate(3deg)}
+.D03 .desktop{width:79%;right:0;top:9%;transform:perspective(195cqw) rotateY(-7deg) rotateZ(1.4deg)}
+.D03 .mobile{width:21%;left:1%;bottom:4%;transform:rotate(-4.5deg)}
+.D04 .desktop{width:81.5%;right:0;top:2%;transform:perspective(160cqw) rotateX(3deg) rotateY(-2deg)}
+.D04 .mobile{width:21%;left:0;bottom:0}
+.D05 .desktop{width:73%;left:0;top:16%;transform:perspective(180cqw) rotateY(5deg)}
+.D05 .mobile{width:31%;right:0;top:50%;transform:translateY(-50%);--r:4.5cqw}
+.focus-mobile .desktop,.focus-desktop .mobile{display:none}
+.devices.focus-mobile .mobile,.devices.focus-desktop .desktop{transform:translate(-50%,-50%);left:50%;top:50%;bottom:auto;right:auto;width:98%}
+.devices.focus-mobile .mobile{width:29%;--r:4.4cqw}
+.viewTools{align-self:center;display:flex;align-items:center;padding:3px;border-radius:30px;background:#10121bcc;color:#fff;border:1px solid #ffffff38;backdrop-filter:blur(14px);box-shadow:0 4px 14px #08091b16}
+.viewTools button,.viewer button{text-transform:capitalize;display:grid;place-items:center;font-size:12px;font-weight:600;border-radius:25px;padding:0 13px;height:32px}
+.viewTools button:hover,.viewer button:hover{background:#ffffff26}
+.viewTools [aria-pressed=true],.viewer [aria-pressed=true]{background:white;color:#13151e}
+.viewer{background:#111218;color:white;border:0;margin:auto;width:96vw;height:95dvh;max-height:none;max-width:none;padding:0;border-radius:16px;overflow:hidden}
+.viewer::backdrop{background:#000a;backdrop-filter:blur(12px)}
+.viewer header{display:flex;align-items:center;justify-content:center;padding:0 2%;height:56px}
+.viewer strong:first-child{margin-right:auto}
+.reading{height:calc(100% - 56px);overflow:auto;overscroll-behavior:contain;background:#22242b}
+.reading>div{margin:auto;container-type:inline-size}
+.reading .mobile{width:min(100%,430px)}
+.reading .desktop{width:100%}
+.reading .zoom{width:175%}
+.reading .desktop.zoom{min-width:1350px}
+.reading .cover{height:75dvh}
+@media(max-width:680px) and (orientation:portrait){
+ .viewer header>strong{display:none}
+ .devices:not(.focus-both) .pair{aspect-ratio:auto;height:calc(100cqh - 50px);width:100%}
+ .devices.focus-mobile .mobile{width:min(65cqw,calc((100cqh - 54px)*.46));--r:6cqw;--rim:4px}
+ .devices.focus-desktop .desktop{width:min(99cqw,calc((100cqh - 54px)*1.58))}
+ .viewTools button,.viewer button{padding:0 10px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .slide .show.show{padding:12px 4vw 52px}
+ .info h2{font-size:5vw}
+ .info .btn{padding:0 8px;font-size:12px;min-height:32px}
+ .info .actions{gap:5px}
+}
+@media(max-width:680px) and (orientation:portrait){
+ .devices:not(.focus-both) .pair{container-type:inline-size}
+ .devices.focus-mobile .mobile{width:min(65cqw,calc((100cqh - 54px)*.46))}
+}
+/* Titanium perimeter. Highlights are confined to the outer rim. */
+.devices .frame{
+ --metal:color-mix(in srgb,var(--accent) 26%,#c1c6d2);
+ --rim:clamp(3px,.72cqw,6px);
+ background:linear-gradient(145deg,#373a40,#0b0b10 35%,#16181f);
+ box-shadow:0 1px 0 2px #191a21,0 2px 0 2px var(--metal),
+  0 .7cqw 1.15cqw -.5cqw #0007,0 3.1cqw 5cqw -1.7cqw #06061691;
+}
+.devices .frame:before{
+ inset:-2px;padding:2px;border:0;
+ background:linear-gradient(122deg,#fff,var(--metal) 10%,#444654 21%,#f9ffff 38%,#717887 56%,#292a31 68%,var(--metal) 79%,white 88%,#565865);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude
+}
+.devices .frame.mobile{--rim:clamp(3px,.65cqw,5px)}
+.devices .viewTools{
+ background:color-mix(in srgb,var(--bg) 80%,transparent);
+ border:1px solid color-mix(in srgb,var(--ink) 23%,transparent);color:var(--ink);
+ box-shadow:inset 0 1px #ffffff26,0 5px 18px #0306171f;
+ gap:2px;z-index:3
+}
+.devices .viewTools button{height:32px;width:clamp(30px,9cqw,38px);padding:0;transition:background .18s}
+.devices .viewTools button:hover{background:color-mix(in srgb,currentColor 13%,transparent)}
+.devices .viewTools [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.devices .viewTools [aria-label="Sync scrolling"][aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,var(--bg));color:var(--accent)}
+.viewTools i{width:1px;height:15px;margin:0 3px;background:currentColor;opacity:.25}
+.devices .viewTools button[aria-pressed=true]:hover{background:var(--accent);color:var(--on-accent)}
+@media(orientation:landscape){
+ .show .backdrop.behind .focus{left:71%;width:min(77vw,124vh);top:48%}
+ .show:has(.D02) .backdrop.behind .focus{top:56%;left:66%}
+ .show:has(.D03) .backdrop.behind .focus{left:73%;top:51%}
+ .show:has(.D04) .backdrop.behind .focus{left:65%;top:57%}
+ .show:has(.D05) .backdrop.behind .focus{top:44%;left:69%}
+}
+@media(max-width:700px){.devices .frame:before{padding:1px;inset:-1px}}
+
+.devices:is(.D01,.D02,.D04,.D05).focus-both .pair{width:min(100cqw,calc((100cqh - 58px)*1.47))}
+/* Separate hardware highlights from the actual page pixels. */
+.capture{position:relative;width:100%}
+.capture canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.frame .screen{position:relative;box-shadow:0 0 0 1px #05060a;isolation:isolate}
+.devices .frame{
+ --metal:color-mix(in srgb,var(--accent) 14%,#ccd1de);
+ --rim:clamp(3px,.8cqw,6px);
+ background:linear-gradient(125deg,#353842,#0a0b10 18%,#191b23 65%,#06070b 90%);
+ box-shadow:0 1px 0 2px #1b1c23,0 2px 0 2px var(--metal),0 3px 0 2px #292a34,
+ 0 1.2cqw 1.4cqw -.8cqw #0204118a,0 3.6cqw 5.6cqw -2cqw #05081875;
+}
+.devices .frame:before{background:linear-gradient(133deg,#fdffff 1%,var(--metal) 10%,#5d6573 18%,#fff 27%,#939bad 42%,#494c59 60%,#a3aec0 70%,#f6ffff 81%,#505460 92%,#bdc2ce)}
+.devices .mobile:after{content:'';pointer-events:none;position:absolute;width:max(1.5px,.31cqw);height:12%;top:29%;right:-.51cqw;border-radius:2px;background:linear-gradient(#eef3ff,#474c58 10%,#929caf 85%,#181b23);box-shadow:0 1px 1px #0006}
+.devices .mobile{--r:3.35cqw}
+.devices.D05 .mobile,.devices.focus-mobile .mobile{--r:4.6cqw}
+.devices .mobile .screen{border-radius:clamp(6px,14%,30px) / 6.5%}
+.reading .native{width:max-content;max-width:none;container-type:normal}
+.reading .native img{width:auto;max-width:none;height:auto}
+.reading .desktop:not(.zoom,.native){max-width:2025px}
+.viewer header strong{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:520px){
+ .viewer header{padding:0 3px;gap:0}
+ .viewer header strong{display:none}
+ .viewer header button{font-size:clamp(10px,3.1vw,12px);padding-inline:clamp(5px,2.2vw,10px)}
+}

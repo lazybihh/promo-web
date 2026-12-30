@@ -1,0 +1,4 @@
+.I05{--weight:500;--face:'Bodoni Moda';--size:13.5cqw}
+.i-profile{display:flex;align-items:center;justify-content:var(--i-justify);gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.i-profile small{display:block;margin-top:4px;font-size:.88em}
+.I05 .i-actions>*{flex:1 1 auto;padding-inline:9px}

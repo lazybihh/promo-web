@@ -1,0 +1,1 @@
+.ArcticGlass i{position:absolute;inset:calc(8% - var(--i)*3.7%);border:1px solid #ffffff66;border-radius:15%;transform:rotate(20deg) skewY(-10deg);opacity:calc(.82 - var(--i)*.065)}

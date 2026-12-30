@@ -1,0 +1,2 @@
+.GraphiteArchitecture{transform:skewY(-29deg);mask-image:radial-gradient(closest-side,black,transparent);inset:-52%}
+.GraphiteArchitecture i{position:absolute;left:calc(5% + var(--i)*7%);height:100%;width:100%;border-left:1px solid #ffffff16;border-top:1px solid #ffffff16;top:calc(-54% + var(--i)*9%)}
