@@ -1,0 +1,1 @@
+.MidnightTeal i{position:absolute;border:1px solid var(--line);opacity:calc(.64 - var(--i)*.046);inset:calc(35% - var(--i)*2%) -35%;border-radius:50%;transform:rotate(calc(-20deg - var(--i)*1deg))}

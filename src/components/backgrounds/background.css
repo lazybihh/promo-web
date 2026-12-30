@@ -1,0 +1,37 @@
+.backdrop{--at:74%;--line:color-mix(in srgb,var(--accent) 27%,transparent);overflow:hidden;background:radial-gradient(ellipse 48% 60% at var(--at) 47%,var(--line),transparent 74%),linear-gradient(var(--angle),var(--base) 13%,var(--shade) var(--stop),var(--base) 130%)}
+.backdrop.right{transform:scaleX(-1)}
+.backdrop.right .focus{left:74%}
+.backdrop.center{--at:50%}
+.focus{position:absolute;width:min(57vw,94vh);aspect-ratio:1;left:var(--at);top:49%;transform:translate(-50%,-50%)}
+.focus:before{content:'';position:absolute;inset:85% 14% 3%;background:radial-gradient(ellipse,#130e0a,transparent 68%);opacity:var(--depth);filter:blur(9px)}
+.behind .focus{width:min(73vw,111vh);left:68%}
+.art,.motif{position:absolute;inset:0}
+@media(max-aspect-ratio:1/1){.backdrop .focus,.backdrop.right .focus{top:26%;left:50%;width:min(100vw,47vh)}.backdrop.behind .focus{top:70%;width:min(108vw,62vh)}}
+.art canvas{display:block}
+.backdrop .art.fallback{background:radial-gradient(ellipse at 75% 50%,var(--line),transparent 45%)}
+.art.fallback:before,.art.fallback:after{content:'';position:absolute;left:54%;width:34%;height:56%;top:19%;transform:skewY(-12deg);border:1px solid var(--line);border-radius:15%;box-shadow:inset 0 12px 48px var(--line);background:linear-gradient(145deg,var(--line),transparent)}
+.art.fallback:after{transform:translate(15%,14%) rotate(12deg)}
+.backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--base),transparent 48%);opacity:.72}
+.backdrop[data-theme=T01]{background:radial-gradient(ellipse at 80% 42%,#5f49393b,transparent 40%),linear-gradient(128deg,#05080f 12%,#191e30 60%,#090d17)}
+.backdrop[data-theme=T10]{background:linear-gradient(115deg,#0d0e11 15%,#434750 79%,#17191e)}
+.backdrop[data-theme=T07]{background:radial-gradient(ellipse at 80% 18%,#238289,transparent 55%),linear-gradient(120deg,#031821,#094654)}
+@media(orientation:portrait){
+ .backdrop:after{background:linear-gradient(0deg,var(--base),transparent 55%)}
+ .backdrop.behind:after{background:linear-gradient(180deg,var(--base) 3%,transparent 58%)}
+}
+.backdrop[data-theme=T08]{background:radial-gradient(ellipse at 72% 65%,#ea8c44a1,transparent 49%),linear-gradient(114deg,#26100b,#88381c 75%,#522014)}
+.backdrop[data-theme=T05]{background:radial-gradient(ellipse at 90% 30%,#aaabed5c,transparent 47%),linear-gradient(125deg,#130f2f 12%,#533483 68%,#8763a8)}
+.backdrop[data-theme=T06]{background:radial-gradient(ellipse at 76% 15%,#b5dc7938,transparent 50%),linear-gradient(118deg,#061f1c 12%,#284c34 72%,#547340)}
+.backdrop:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 32% 42% at 69% 38%,color-mix(in srgb,var(--accent) 16%,transparent),transparent),linear-gradient(116deg,transparent 39%,#fff1 46%,transparent 52%);opacity:.6}
+.backdrop:after{opacity:.56}
+@media(orientation:landscape){
+ .backdrop.behind .art{mask-image:linear-gradient(90deg,transparent 12%,#0001 35%,black 48%),linear-gradient(0deg,black 10%,transparent 25%,transparent 76%,black 92%)}
+}
+
+/* Light scenes derive their full gradient from the shared preset. */
+.backdrop:is([data-theme=T02],[data-theme=T04],[data-theme=T09]){
+ background:radial-gradient(ellipse at 80% 17%,color-mix(in srgb,var(--base) 86%,transparent),transparent 48%),
+ linear-gradient(var(--angle),var(--base) 9%,color-mix(in srgb,var(--base) 52%,var(--shade)) 54%,var(--shade) 89%,var(--base) 145%);
+}
+.backdrop[data-theme=T02] .WarmMinimalism:before{opacity:.43}
+.backdrop[data-theme=T04] .ArcticGlass i{border-color:#edf6ff54}

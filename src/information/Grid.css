@@ -1,0 +1,4 @@
+.I03{--size:14cqw;--weight:800}
+.I03 .i-cat:before{content:'';background:currentColor;width:7px;height:7px;transform:rotate(45deg)}
+.I03 .i-features{border-block:1px solid var(--line);padding:14px 0}
+.I03 .i-features svg{width:29px;height:29px;background:color-mix(in srgb,var(--i-iconBg) 65%,transparent);padding:6px;border-radius:8px}

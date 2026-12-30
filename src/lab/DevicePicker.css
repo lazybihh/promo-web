@@ -1,0 +1,78 @@
+.picker{height:100dvh;display:grid;grid-template-rows:58px minmax(0,1fr) 76px;background:#111218;color:#f8f7f4}
+.picker header,.picker footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 3vw}
+.picker header strong{margin-right:auto;font:500 22px 'Bodoni Moda',serif;letter-spacing:-.05em}
+.picker select,.picker summary{font:600 13px 'DM Sans',sans-serif;background:#212229;color:inherit;padding:8px 12px;border:1px solid #ffffff26;border-radius:8px;cursor:pointer;list-style:none}
+.picker details{position:relative}
+.picker details div{z-index:8;position:absolute;top:calc(100% + 6px);right:0;background:#212229;padding:18px;border-radius:12px;font-size:14px;width:min(300px,90vw);box-shadow:0 10px 40px #0005}
+.picker details label{display:grid;text-transform:capitalize;margin-top:12px;gap:5px}
+.picker input{max-width:100%}
+.picker .slide .show.show{padding-block:3vh}
+.picker footer button{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;border-radius:10px;font-size:13px;color:#c0c1cb;height:80%;border:1px solid transparent}
+.picker footer button:hover{background:#ffffff10}
+.picker footer button[aria-pressed=true]{color:white;background:#ffffff14;border-color:#ffffff4d}
+.mini{display:block;position:relative;width:50px;aspect-ratio:1/.64;container-type:inline-size;flex:none}
+.mini i{position:absolute;aspect-ratio:2.1;border-radius:3px;border:1px solid currentColor;background:#ffffff12}
+.mini .mobile{aspect-ratio:.48;background:#808293;box-shadow:0 0 0 1px #24242a}
+[aria-pressed=true] .mini .mobile{background:#ddc1ff}
+@media(max-width:1050px){
+ .picker footer button{flex-direction:column;gap:2px;font-size:11px;padding:3px 6px;height:90%}
+}
+@media(max-width:700px){
+ .picker header strong{display:none}
+ .picker select,.picker summary{min-width:0;white-space:nowrap;padding:8px 4px;font-size:11px}
+ .picker header,.picker footer{padding:0 5px;gap:4px}
+ .picker footer button{flex:1;min-width:0;padding:2px;font-size:10px;line-height:1.1}
+ .mini{width:39px}
+ .picker .info{gap:6px}
+ .picker .info ul{display:none}
+ .picker .info .btn{padding:0 10px;font-size:13px;min-height:36px}
+}
+@media(orientation:landscape) and (max-height:630px){
+ .picker{grid-template-rows:44px minmax(0,1fr) 46px}
+ .picker .info{gap:4px}
+ .picker .info ul,.picker .info label,.picker .info small,.picker footer .mini{display:none}
+ .picker .slide .show.show{padding-block:8px}
+}
+.tryDeck,.toPicker{font-size:13px;font-weight:600;color:#151421;background:#ece6ff;padding:9px 13px;border-radius:8px}
+.toPicker{position:fixed;right:10px;top:10px;box-shadow:0 2px 15px #0002}
+@media(max-width:700px){
+ .picker .tryDeck{font-size:11px;padding:9px 6px}
+ .picker details div{right:-50px}
+ .toPicker{font-size:11px;top:4px;right:4px;padding:5px 8px}
+}
+.picker{grid-template-columns:minmax(0,1fr)}
+.picker header,.picker footer{min-width:0}
+@media(max-width:700px){
+ .picker select{flex:1 1 0;width:0}
+ .picker select:nth-of-type(2){flex-grow:1.2}
+}
+.workbench{display:grid;height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.workbench.editing{grid-template-columns:minmax(0,1fr) 315px}
+.editToggle{font-size:13px;padding:8px 14px;border-radius:8px;border:1px solid #ffffff30}
+.editToggle[aria-expanded=true]{background:#404152}
+.picker header select{min-width:0;max-width:21%}
+.picker footer b{color:#cfb9fd;letter-spacing:.04em;font-size:11px}
+.picker footer button{padding:6px 13px;height:75%}
+.picker footer button[aria-pressed=true]{border-color:#cfb9fd88;background:#d9c0ff1a}
+.picker{grid-template-rows:55px minmax(0,1fr) 60px}
+@media(max-width:1170px){
+ .editing header strong{display:none}
+ .picker footer button{padding:3px 6px;font-size:12px}
+}
+@media(max-width:930px){
+ .picker header strong{display:none}
+ .picker header select{max-width:24%;font-size:12px;padding:7px 4px}
+ .workbench.editing{grid-template-columns:minmax(0,1fr)}
+ .editor{position:fixed;right:0;top:0;bottom:0;width:min(310px,87vw);z-index:10;box-shadow:-8px 0 35px #0004}
+ .editing:has(.copy-right) .editor{left:0}
+}
+@media(max-width:700px){
+ .picker header select{font-size:11px;max-width:none}
+ .editToggle{padding:7px;font-size:11px}
+ .picker footer button{height:90%;font-size:10px;line-height:1.1;padding:1px}
+}
+@media(max-height:630px) and (orientation:landscape){
+ .picker{grid-template-rows:44px minmax(0,1fr) 46px}
+ .picker footer button{font-size:11px;height:91%;flex-direction:row}
+ .picker footer b{display:none}
+}

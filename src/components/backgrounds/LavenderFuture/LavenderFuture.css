@@ -1,0 +1,1 @@
+.LavenderFuture i{position:absolute;border:1px solid var(--line);opacity:calc(.64 - var(--i)*.046);inset:calc(8% - var(--i)*3%);border-radius:15%;transform:rotate(calc(29deg + var(--i)*3deg)) scaleX(.6)}

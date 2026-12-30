@@ -1,0 +1,27 @@
+.lab{position:relative;height:100dvh;overflow:hidden}
+.lab header,.lab footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:5%;right:5%;top:5%}
+.lab header strong{font:500 clamp(20px,2.2vw,36px) 'Bodoni Moda',serif;letter-spacing:-.05em}
+.lab header div{display:flex;gap:6px}
+.lab button,.lab select,.returnLab{font:600 14px 'DM Sans',sans-serif;color:inherit;background:color-mix(in srgb,var(--paper) 65%,transparent);padding:10px 16px;border:1px solid transparent;border-radius:30px;cursor:pointer}
+.lab select,.lab .viewSite,.lab button:hover{border-color:color-mix(in srgb,currentColor 46%,transparent)}
+.lab option{background:var(--paper)}
+.returnLab{position:fixed;right:10px;top:8px;background:#12151bea;color:#fff;font-size:12px;padding:8px 12px}
+.lab article{position:absolute;left:7%;top:48%;transform:translateY(-50%);font-size:min(4vw,7vh)}
+.lab h1{letter-spacing:-.06em;line-height:.99}
+.lab article p{font-size:clamp(13px,1.2vw,18px);margin-top:1.8em}
+.lab:has(.MonochromeStudio) h1{font-size:1.79em}
+.lab footer{top:auto;bottom:3%;left:50%;right:auto;transform:translateX(-50%);width:max-content;gap:clamp(0px,1vw,16px);background:color-mix(in srgb,var(--paper) 75%,transparent);border:1px solid color-mix(in srgb,currentColor 14%,transparent);backdrop-filter:blur(20px);padding:5px 10px;border-radius:50px}
+.lab footer button{display:grid;place-items:center;border-radius:50%;width:clamp(24px,6.85vw,45px);aspect-ratio:1;padding:4px;font:20px Arial,sans-serif;background:none}
+.lab .swatch i{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff50,0 2px 6px #0002}
+.lab footer button[aria-pressed=true]{border-color:currentColor}
+@media(max-aspect-ratio:1/1){
+ .lab article{top:68%;font-size:min(7.5vw,5vh)}
+ .lab .focus{top:32%!important;width:min(90vw,44vh)}
+ .lab header{top:2%;left:4%;right:4%;flex-wrap:wrap;gap:8px}
+ .lab header button,.lab select{font-size:12px;padding:8px}
+ .lab footer{gap:0;padding:6px}
+ .lab footer button{width:7.7vw;max-width:46px;padding:3px}
+ .lab article p{margin-top:1em}
+}
+@media(max-width:520px){.lab header strong{display:none}.lab header div{width:100%;justify-content:space-between;gap:1px}.lab header button,.lab select{font-size:clamp(10px,3.2vw,13px);padding:9px 6px}}
+@media(orientation:landscape) and (max-height:550px){.lab footer{bottom:1%;padding:2px 6px}.lab footer button{width:31px}.lab header{top:1%}.lab header button,.lab select{font-size:12px;padding:6px}.lab .focus{width:78vh}}

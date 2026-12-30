@@ -1,0 +1,1 @@
+.BlushPorcelain i{position:absolute;border:1px solid var(--line);opacity:calc(.64 - var(--i)*.046);inset:calc(4% - var(--i)*2.5%);border-radius:46% 54% 66% 34%;transform:rotate(calc(50deg + var(--i)*5deg)) scaleX(.65)}

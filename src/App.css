@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0 }
+html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none }
+body { font: 16px/1.5 'DM Sans', sans-serif }
+.deck { height: 100dvh; overflow: clip; touch-action: auto; position: relative }
+.track { display: flex; height: 100% }
+.slide { flex: 0 0 100%; min-width: 0; height: 100%; position: relative; overflow: hidden; background: var(--bg) center/cover; color: var(--ink) }
+h1, h2 { font-family: var(--display, 'Bodoni Moda'), Georgia, serif; font-weight: 500; letter-spacing: -.03em; line-height: 1.02 }
+button, .btn { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; text-decoration: none }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.4em; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 4px; font-weight: 600; font-size: .9rem }
+.btn.solid { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
+:focus-visible { outline: 3px solid #3b91ff; outline-offset: 3px }
+
+.scene { position: absolute; inset: 0; pointer-events: none }
+.slide::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 18vmax #0003 }
+.scene.nogl { background: radial-gradient(60% 45% at 65% 65%, color-mix(in srgb, var(--accent) 30%, transparent), transparent) }
+.info h2{overflow-wrap:anywhere}
+@media(max-height:700px) and (orientation:portrait){.welcome h1{font-size:6vh}.welcome>div:not(.scene){gap:1.8vh}.welcome div p{font-size:14px}.welcome .brand{top:2vh;font-size:20px}.welcome{padding-bottom:65px}}
+@media(max-height:520px) and (orientation:landscape){.welcome .brand{top:2vh;font-size:19px}.welcome h1{font-size:9vh}.welcome div p{font-size:13px}.welcome>div:not(.scene){gap:2vh}}
+.track {touch-action:pan-y}
+@media(prefers-reduced-motion:no-preference){
+ .deck .art.ready canvas{animation:arcScene .45s ease-out}
+ @keyframes arcScene{from{opacity:0;transform:scale(.98) rotate(-1deg)}}
+}
