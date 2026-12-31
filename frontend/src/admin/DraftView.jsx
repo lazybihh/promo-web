@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {toSlide,welcomeSlide} from '@arc/shared/site'
 import {listWebsites} from '../services/websiteService'
 import {getPublicBranding} from '../services/settingsService'
+import '../App.css'
 import './DraftView.css'
 
 // A saved draft, full screen. The data comes from the signed-in API, never from a public address.
