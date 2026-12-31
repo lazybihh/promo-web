@@ -1,6 +1,7 @@
+import { safe } from '../information/settings'
 import { useState, useEffect, useRef } from "react"
 
-export default function Enquiry({ s, fail, topic, changeTopic }) {
+export default function Enquiry({ s, fail, topic, changeTopic, preview }) {
   const [err, setErr] = useState({}),
     [state, setState] = useState("idle"),
     t = useRef();
@@ -30,6 +31,12 @@ export default function Enquiry({ s, fail, topic, changeTopic }) {
     setState("loading");
     t.current = setTimeout(() => setState(fail ? "fail" : "done"), 900);
   }
+  const config=s.enquiry||{mode:'demo'}
+  if(config.mode==='off')return null
+  if(config.mode==='external')return <section id="enquiry" className="sec enquiry reveal">
+    <div><h2>{config.heading||'Ask about '+s.name}</h2><p>{config.description||'Open the website’s contact page to send your enquiry.'}</p></div>
+    {safe(config.url)&&<a className="btn" href={config.url} target="_blank" rel="noopener noreferrer">{config.button||'Contact us'} ↗</a>}
+  </section>
   const field = (name, label, props, Tag = "input") => (
     <label className={name}>
       {label}
@@ -49,7 +56,8 @@ export default function Enquiry({ s, fail, topic, changeTopic }) {
   return (
     <section id="enquiry" className="sec enquiry reveal">
       <div>
-        <h2>Ask about {s.name}</h2>
+        <h2>{config.heading||"Ask about "+s.name}</h2>
+        {config.description&&<p>{config.description}</p>}
         <p>Preview only. No message will be sent.</p>
       </div>
       <form
@@ -84,7 +92,7 @@ export default function Enquiry({ s, fail, topic, changeTopic }) {
         </label>
         {field("message", "Message", { rows: 3, maxLength: 1500 }, "textarea")}
         <button className="btn" disabled={state === "loading"}>
-          {state === "loading" ? "Checking…" : "Check enquiry"}
+          {state === "loading" ? "Checking…" : config.button||"Check enquiry"}
         </button>
         <p role="status" className={"status " + state}>
           {state === "done" && "Your enquiry is ready. Nothing was sent."}
