@@ -1,0 +1,22 @@
+/* Entry concerns and common admin tokens. Everything is scoped to .admin, so this
+   never styles the public site rendered inside the preview iframe.
+   :where() keeps base element rules weak, so component files win without ordering tricks. */
+.admin{
+ --bg:#141021;--surface:#1d1830;--raised:#272040;--field:#161228;--line:#3b335c;
+ --text:#f3f0fc;--muted:#aea7c8;--accent:#7c3aed;--accent-soft:#3b2577;--accent-line:#a983ff;
+ --danger:#ff9ea8;--warn:#ffc866;
+ color-scheme:dark;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.45 'DM Sans',sans-serif
+}
+.admin :where(h1){font:600 clamp(28px,3vw,40px)/1.17 'DM Sans',sans-serif;letter-spacing:-1.5px}
+.admin :where(h2){font:600 22px 'DM Sans',sans-serif}
+.admin :where(p){color:var(--muted);margin-top:4px}
+.admin :where([role=alert]){color:var(--danger)}
+.admin :where(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+.admin :where(button:hover:not(:disabled),a:hover){border-color:var(--accent-line)}
+.admin :where(button:disabled){opacity:.45;cursor:default}
+.admin :where(button.main,button[aria-pressed=true]){background:var(--accent);border-color:var(--accent-line);color:#fff}
+.admin :where(input,textarea,select){font:400 15px 'DM Sans',sans-serif;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px}
+.admin :focus-visible{outline:3px solid var(--accent-line);outline-offset:2px}
+.admin .actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.admin .actions>*{flex:1}
+@media(prefers-reduced-motion:reduce){.admin,.admin *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
