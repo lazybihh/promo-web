@@ -78,7 +78,7 @@ npm run capture           # capture seed website screenshots (frontend/public/pr
   - `frontend/src/themes/scenes/t01.js`–`t10.js` — one file per Three.js theme
   - `frontend/public/previews/` — seed screenshots (paths are stored in the database; do not move)
 - `backend/` — API package (no nested `src` or `server` folder)
-  - `index.js`, `app.js` — startup and Express app
+  - `server.js`, `app.js` — startup and Express app
   - `config/`, `lib/` — environment, validation, paths and media references
   - `models/`, `services/` — Mongoose models and business logic
   - `routes/`, `middleware/` — public/admin routes, CORS, auth, uploads and errors
