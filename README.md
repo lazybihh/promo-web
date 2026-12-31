@@ -70,7 +70,7 @@ npm run themes            # lab theme review build
 npm run capture           # capture seed website screenshots (frontend/public/previews)
 ```
 
-`npm run build` creates `frontend/dist/index.html`, `frontend/dist/admin.html` and their assets. Host the folder as static files and rewrite `/admin` to `/admin.html`.
+`npm run build` creates `frontend/dist/index.html` and its assets. Host the folder as static files and serve `index.html` for `/admin`.
 
 ## Project layout
 
@@ -83,7 +83,7 @@ npm run capture           # capture seed website screenshots (frontend/public/pr
   - `models/`, `services/` — Mongoose models and business logic
   - `routes/`, `middleware/` — public/admin routes, CORS, auth, uploads and errors
   - `scripts/` — cleanup and capture scripts
-  - `data/` — uploads and thumbnails at runtime (not in Git)
+  - `uploads/` — uploads and thumbnails at runtime (not in Git); legacy `data/` migrates on startup
 - `shared/` — `@arc/shared/projects` and `@arc/shared/site`
 - `tests/` — validation tests and end-to-end browser script
 - `docs/` — design and refactor notes. Older docs describe the combined V20 layout; see `README.md` and `SERVER.md` for the current split layout.
@@ -103,3 +103,8 @@ ADMIN_EMAIL=... ADMIN_PASSWORD=... PORT=4000 FRONTEND_URL=http://localhost:5173 
 ## Notes
 
 The three starting websites are GENZES, Webmok and Multiclout Jobs. Device screenshots are supplied static captures, not live embeds. Verify permission to use the screenshots and brand assets before distributing the showcase publicly.
+
+
+### Project folders
+
+backend/lib holds validation, safe file paths and media-reference helpers shared by backend routes/services. backend/uploads is runtime storage for uploaded media and generated thumbnails (excluded from Git). frontend/gallery and frontend/devices are optional generated design-lab builds from npm run gallery/devices. Their source lives in frontend/src/lab and shared components; generated folders may be deleted and rebuilt. Do not delete backend/lib or source components. Browser routes use stable website IDs and the -detail suffix; see SERVER.md for deployment history fallback.
