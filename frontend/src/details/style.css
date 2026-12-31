@@ -1712,3 +1712,11 @@ dialog.arcPromo{position:fixed;inset:0;margin:0;width:100%;max-width:none;height
  .arcPromo .page .quickFeatures button{padding-inline:14px}
  .arcPromo .page .quickFeatures .quickLabel{text-align:left}
 }
+
+/* No-image layouts are intentional for a newly created website. */
+.arcPromo .page main > :is(.hero,.edHero):not(:has(.gallery)){grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto}
+.arcPromo .page main > :is(.hero,.edHero):not(:has(.gallery)) .copy{width:100%;max-width:none}
+.arcPromo .enquiry>a.btn{width:fit-content;max-width:100%}
+
+.arcPromo .top .share-detail{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:6px;border-radius:50%}
+.arcPromo .top .share-detail svg{width:17px;height:17px}
