@@ -1,45 +1,43 @@
-import { defaults } from '../themes/presets'
-import { captures } from '../components/captures'
-import { mediaUrl } from '../lib/api'
+import './forms.css'
+import './EditorPanels.css'
 
-// Gallery thumbnails are generated at build time from the admin thumbs folder.
-const thumbs = import.meta.glob('./thumbs/*.{jpg,png}', { eager: true, import: 'default' })
-const thumb = id => thumbs['./thumbs/' + id + (id[0] === 'I' ? '.png' : '.jpg')]
-
-const about = {
-  D01: 'Straight desktop with the phone overlapping the right edge.',
-  D02: 'Tilted desktop with a raised phone on the right.',
-  D03: 'Angled layers with the phone lower on the left.',
-  D04: 'Lifted desktop above a lower-left phone.',
-  D05: 'Larger phone in front of a smaller desktop.'
-}
-
-// The six editor tabs and their fields. State and save logic live in Editor.jsx.
-export default function EditorPanels({ tab, setTab, isWelcome, now, change, field, image, colour, gallery }) {
-  const shot = v => captures[now[v]] || mediaUrl(now[v])
-  const tabs = isWelcome
-    ? ['General', 'Background', 'Information', 'Social links']
-    : ['General', 'Background', 'Devices', 'Information', 'Social links', 'Behaviour']
+// Editor categories and their fields. State and save logic live in Editor.jsx.
+export default function EditorPanels({ at, setAt, isWelcome, current, now, change, field, image, colour, gallery }) {
+  const groups = isWelcome ? ['Design', 'Content'] : ['Design', 'Content', 'Detail Page', 'Behaviour']
+  const sections = {
+    Design: isWelcome ? ['Background', 'Colours'] : ['Background', 'Devices', 'Information', 'Detail Page', 'Colours'],
+    Content: isWelcome ? ['Welcome', 'Social links'] : ['Website', 'Screenshots', 'Features', 'Buttons and statistics', 'Social links']
+  }[at.group]
+  const tab = sections ? at[at.group] : at.group
 
   return <div className="editpanel">
-    <div className="tabs">
-      {tabs.map(t => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}
+    <div className="tabs" role="group" aria-label="Editor category">
+      {groups.map(g => <button key={g} aria-pressed={g === at.group} onClick={() => setAt({ ...at, group: g })}>{g}</button>)}
     </div>
+    {sections && <div className="sections" role="group" aria-label={at.group + ' section'}>
+      {sections.map(x => <button key={x} aria-label={x} aria-pressed={x === tab} onClick={() => setAt({ ...at, [at.group]: x })}>
+        <span>{x}</span>{at.group === 'Design' && <small>{current[x]}</small>}
+      </button>)}
+    </div>}
     <div className="panel">
-      {tab === 'General' && isWelcome && <>
+      {tab === 'Welcome' && <>
         {field('Welcome heading', 'title', 'textarea')}
         {field('Description', 'summary', 'textarea')}
         <label>Explore button text<input value={now.buttons.explore} onChange={e => change({ buttons: { explore: e.target.value } })} /></label>
         {image('logo')}{image('favicon')}
       </>}
 
-      {tab === 'General' && !isWelcome && <>
+      {tab === 'Website' && <>
         {field('Website name', 'title')}
         {field('Website URL (https)', 'url')}
         {field('Heading (Modern Impact layout)', 'tagline', 'textarea')}
         {field('Highlighted text', 'highlight')}
         {field('Category', 'category')}
         {field('Description', 'summary', 'textarea')}
+        {image('logo')}{image('favicon')}
+      </>}
+
+      {tab === 'Features' && <>
         <label>Features, one per line
           <textarea value={now.features.join('\n')} onChange={e => change({ features: e.target.value.split('\n') })} />
         </label>
@@ -54,23 +52,42 @@ export default function EditorPanels({ tab, setTab, isWelcome, now, change, fiel
             </select>
           </label>)}
         </fieldset>}
+      </>}
+
+      {tab === 'Detail Page' && at.group !== 'Design' && <>
+        <p className="hint">To check this text, press View Details inside the preview.</p>
         {field('Extra details (details dialog)', 'details', 'textarea')}
         {field('Optional details URL (https)', 'detailsUrl')}
-        {image('logo')}{image('favicon')}
       </>}
+
+      {tab === 'Detail Page' && at.group === 'Design' && gallery('detailLayout')}
 
       {tab === 'Background' && gallery('background')}
 
-      {tab === 'Devices' && <>{image('desktop')}{image('mobile')}{gallery('device')}</>}
+      {tab === 'Devices' && gallery('device')}
 
-      {tab === 'Information' && <>
-        {!isWelcome && gallery('info')}
-        {!isWelcome && ['visit', 'details'].map(k => <label key={k}>
+      {tab === 'Screenshots' && <>{image('desktop')}{image('mobile')}</>}
+
+      {tab === 'Information' && gallery('info')}
+
+      {tab === 'Buttons and statistics' && <>
+        {['visit', 'details'].map(k => <label key={k}>
           {k === 'visit' ? 'Visit button text' : 'Details button text'}
           <input value={now.buttons[k]} onChange={e => change({ buttons: { ...now.buttons, [k]: e.target.value } })} />
         </label>)}
+        <div className="editor-section"><h2>Statistics</h2></div>
+        {now.stats.map((item, i) => <fieldset key={i}>
+          {['value', 'label'].map(k => <label key={k}>
+            {k === 'value' ? 'Value' : 'Label'}
+            <input value={item[k]} onChange={e => change({ stats: now.stats.map((v, j) => j === i ? { ...v, [k]: e.target.value } : v) })} />
+          </label>)}
+          <button onClick={() => change({ stats: now.stats.filter((_, j) => j !== i) })}>Remove statistic</button>
+        </fieldset>)}
+        <button disabled={now.stats.length >= 4} onClick={() => change({ stats: [...now.stats, { value: '', label: '' }] })}>Add statistic</button>
+      </>}
+
+      {tab === 'Colours' && <>
         <div className="editor-section">
-          <h2>Colours</h2>
           <label className="check">
             <input type="checkbox" checked={now.match} onChange={e => change({ match: e.target.checked })} />
             Match selected theme automatically
@@ -87,17 +104,6 @@ export default function EditorPanels({ tab, setTab, isWelcome, now, change, fiel
         {colour('Social icons and links', 'social')}
         {!isWelcome && colour('Card surface', 'surface')}
         <button onClick={() => change({ custom: {}, match: true })}>Reset to theme</button>
-        {!isWelcome && <>
-          <div className="editor-section"><h2>Statistics</h2></div>
-          {now.stats.map((item, i) => <fieldset key={i}>
-            {['value', 'label'].map(k => <label key={k}>
-              {k === 'value' ? 'Value' : 'Label'}
-              <input value={item[k]} onChange={e => change({ stats: now.stats.map((v, j) => j === i ? { ...v, [k]: e.target.value } : v) })} />
-            </label>)}
-            <button onClick={() => change({ stats: now.stats.filter((_, j) => j !== i) })}>Remove statistic</button>
-          </fieldset>)}
-          <button disabled={now.stats.length >= 4} onClick={() => change({ stats: [...now.stats, { value: '', label: '' }] })}>Add statistic</button>
-        </>}
       </>}
 
       {tab === 'Social links' && <>
@@ -152,5 +158,3 @@ export default function EditorPanels({ tab, setTab, isWelcome, now, change, fiel
   </div>
 }
 
-// Kept here so Editor.jsx does not need the thumbnail lookup.
-export { thumb, about }
