@@ -1,0 +1,28 @@
+{
+  "name": "@arc/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.admin.js",
+    "build:standalone": "vite build --config vite.standalone.js",
+    "preview": "vite preview",
+    "gallery": "vite build --mode gallery --outDir gallery",
+    "devices": "vite build --mode devices --outDir devices",
+    "themes": "vite build --config vite.themes.js"
+  },
+  "dependencies": {
+    "@arc/shared": "*",
+    "@fontsource/bodoni-moda": "^6.0.0",
+    "@fontsource/dm-sans": "^6.0.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
