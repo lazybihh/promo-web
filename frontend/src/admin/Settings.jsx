@@ -1,6 +1,10 @@
 import {useEffect,useRef,useState} from 'react'
-import {api,upload} from '../lib/api'
+import {changePassword as updatePassword} from '../services/authService'
+import {saveSettings} from '../services/settingsService'
+import {uploadImage} from '../services/uploadService'
 import Upload from './Upload'
+import './forms.css'
+import './Settings.css'
 
 export default function Settings({record,back,onSaved}){
  const [config,setConfig]=useState(record.config)
@@ -22,8 +26,8 @@ export default function Settings({record,back,onSaved}){
   e.preventDefault();setBusy(true);setStatus('Saving…')
   try{
    const next={...config}
-   for(const k of ['logo','favicon'])if(next[k]?.startsWith('blob:'))next[k]=await upload(files.current.get(next[k]),p=>setStatus('Uploading '+k+': '+p+'%'))
-   const result=await api('admin/settings',{revision,config:next})
+   for(const k of ['logo','favicon'])if(next[k]?.startsWith('blob:'))next[k]=await uploadImage(files.current.get(next[k]),p=>setStatus('Uploading '+k+': '+p+'%'))
+   const result=await saveSettings(revision,next)
    setRevision(result.revision);setConfig(result.config);setSaved(JSON.stringify(result.config));onSaved(result.config);setStatus('Settings saved')
   }catch(e){setStatus(e.message)}
   finally{setBusy(false)}
@@ -32,7 +36,7 @@ export default function Settings({record,back,onSaved}){
   e.preventDefault()
   if(password!==confirmPassword)return setPasswordStatus('New passwords do not match.')
   setBusy(true);setPasswordStatus('Changing password…')
-  try{await api('admin/password',{current,password});setCurrent('');setPassword('');setConfirm('');setPasswordStatus('Password updated. Other sessions were signed out.')}
+  try{await updatePassword(current,password);setCurrent('');setPassword('');setConfirm('');setPasswordStatus('Password updated. Other sessions were signed out.')}
   catch(e){setPasswordStatus(e.message)}
   finally{setBusy(false)}
  }
