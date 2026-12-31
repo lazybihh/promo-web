@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --config vite.admin.js",
+    "build": "vite build",
     "build:standalone": "vite build --config vite.standalone.js",
     "preview": "vite preview",
     "gallery": "vite build --mode gallery --outDir gallery",
