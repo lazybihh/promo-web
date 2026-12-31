@@ -1,0 +1,28 @@
+/* Workspace: preview above the controls, or beside them on wide screens. */
+.admin main.wrap:has(>.editor){padding-top:0}
+.editor .workspace{display:flex;flex-direction:column;gap:16px}
+.editor .editpanel{margin-top:0;min-width:0}
+@media(min-width:1100px){
+ .admin main.wrap:has(>.editor){width:min(1800px,96%);padding-bottom:12px}
+ .editor .workspace{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start}
+ .editor .panel{grid-template-columns:minmax(0,1fr)}
+ .admin .editor .panel :is(input,textarea,select){scroll-margin-top:90px}
+}
+
+/* Design presets: large preview above one compact strip. */
+.picking .editpanel .tabs button{min-height:34px}
+.picking .editpanel .panel{display:block;padding:6px 10px}
+.picking .editpanel .sections{padding:0}
+@media(min-width:700px){
+ .picking .editpanel{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:center}
+ .picking .editpanel .tabs{grid-column:1/-1}
+ .picking .editpanel .sections{grid-template-columns:1fr 1fr;gap:4px;padding:6px 0 6px 10px}
+ .admin .picking .sections button{min-height:32px;padding:2px 8px}
+ .picking .sections small{display:none}
+}
+@media(min-width:1100px){
+ .admin:has(.editor)>.top{display:none}
+ .editor .workspace.picking{display:flex;flex-direction:column;align-items:stretch;gap:8px;height:calc(100vh - 78px);min-height:500px}
+ .picking .stagebox{position:static;flex:1;height:auto;min-height:0}
+ .picking .editpanel{flex:none}
+}
