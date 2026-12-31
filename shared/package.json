@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./projects": "./projects.js",
-    "./site": "./site.js"
+    "./site": "./site.js",
+    "./featureIcons": "./featureIcons.js"
   }
 }
