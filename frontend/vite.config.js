@@ -6,29 +6,12 @@ import { defineConfig } from 'vite'
 const captures = Object.fromEntries(
   readdirSync('public/previews')
     .filter(f => f.endsWith('.jpg'))
-    .map(f => [f, 'previews/' + f])
+    .map(f => [f, '/previews/' + f])
 )
 // Keep the key format used by the components: "previews/<name>.jpg".
 const captureMap = Object.fromEntries(Object.entries(captures).map(([f, v]) => ['previews/' + f, v]))
 
 export const capturesDefine = { __CAPTURES__: JSON.stringify(captureMap) }
-
-// Serve /admin as admin.html in dev and preview, matching the public URL.
-const adminRoute = {
-  name: 'arc-admin-route',
-  configureServer(server) {
-    server.middlewares.use((req, res, next) => {
-      if (req.url === '/admin' || req.url?.startsWith('/admin?')) req.url = '/admin.html' + (req.url.slice(6) || '')
-      next()
-    })
-  },
-  configurePreviewServer(server) {
-    server.middlewares.use((req, res, next) => {
-      if (req.url === '/admin' || req.url?.startsWith('/admin?')) req.url = '/admin.html' + (req.url.slice(6) || '')
-      next()
-    })
-  }
-}
 
 export default defineConfig(({ mode }) => ({
   define: {
@@ -37,8 +20,8 @@ export default defineConfig(({ mode }) => ({
     __LAB__: JSON.stringify(['development', 'gallery', 'devices'].includes(mode)),
     __STANDALONE__: JSON.stringify(false)
   },
-  base: './',
-  plugins: [adminRoute],
+  base: ['gallery','devices'].includes(mode) ? './' : '/',
+
   server: { host: 'localhost', port: 5173, strictPort: true },
   build: { target: 'es2022' }
 }))
