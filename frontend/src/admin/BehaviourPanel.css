@@ -1,0 +1,6 @@
+.behaviour-panel{display:grid;gap:16px;grid-column:1/-1;min-width:0}
+.behaviour-panel section{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.behaviour-panel h2{font-size:15px;margin:0 0 2px;color:var(--text)}
+.behaviour-panel .behaviour-choice{font-size:13px;gap:5px}
+.behaviour-panel small{font-size:12px;color:var(--muted);font-weight:400;line-height:1.45}
+.behaviour-panel .check-row{background:var(--field)}
