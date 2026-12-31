@@ -1,7 +1,7 @@
 import Background from '../themes/Background'
 import './Welcome.css'
 import { palette } from '../information/settings'
-import { mediaUrl } from '../lib/api'
+import { mediaUrl } from '../services/api'
 
 export function validSocial({ label, url, enabled } = {}) {
   if (enabled === false || typeof label !== 'string' || !label.trim()) return false
