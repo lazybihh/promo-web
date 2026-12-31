@@ -9,6 +9,7 @@ node_modules/
 /frontend/gallery/
 /frontend/devices/
 /backend/data/
+/backend/uploads/
 /dist/
 /dist-admin/
 /dist-standalone/
