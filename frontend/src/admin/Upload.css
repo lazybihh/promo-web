@@ -1,5 +1,18 @@
-.panel fieldset.upload{align-content:start;min-width:0;border-style:dashed}
-.upload img{display:block;width:100%;height:150px;object-fit:contain;background:var(--field);border-radius:8px}
-.upload p{display:grid;place-items:center;height:150px;background:var(--field);border-radius:8px}
-.upload input[type=file]{max-width:100%}
-.upload .warn{color:var(--warn)}
+.admin .panel fieldset.upload{align-content:start;min-width:0;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--field)}
+.admin .panel fieldset.upload.dragging{border-color:var(--accent-line);outline:2px dashed var(--accent-line);outline-offset:2px}
+.upload legend{display:flex;align-items:center;gap:6px;padding:0 5px;font-size:12px;font-weight:600}
+.upload .upload-preview,.upload .upload-empty{position:relative;display:grid;place-items:center;min-width:0;height:150px;border-radius:8px;background:var(--surface);overflow:hidden}
+.upload-mobile .upload-preview,.upload-mobile .upload-empty{height:220px}
+.upload-logo .upload-preview,.upload-logo .upload-empty,.upload-favicon .upload-preview,.upload-favicon .upload-empty{height:106px}
+.upload img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.upload .upload-empty{border:1px dashed var(--line);align-content:center;gap:8px;color:var(--muted);text-align:center;padding:10px;font-size:12px}
+.admin .upload-preview a{position:absolute;right:6px;top:6px;width:31px;min-height:31px;padding:0;background:var(--field);border-radius:7px}
+.upload .upload-description{display:grid;gap:3px;min-width:0}
+.upload .upload-description strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upload .upload-description small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.upload .upload-description .warn{color:var(--warn)}
+.upload .upload-actions{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.upload .upload-actions input[type=file]{position:absolute;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}
+.upload .upload-actions input[type=file]:focus-visible+button{outline:3px solid var(--accent-line);outline-offset:2px}
+.admin .upload .upload-actions button{flex:1;min-width:0;min-height:34px;font-size:12px;padding:5px 7px}
+.admin .upload .upload-remove{color:var(--danger);flex:none}
