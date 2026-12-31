@@ -1,0 +1,1714 @@
+.arcPromo * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.arcPromo {
+  margin: 0;
+  background: var(--base);
+  font:
+    17px/1.58 "DM Sans",
+    sans-serif;
+}
+.arcPromo {
+  scroll-padding-top: 94px;
+  scroll-behavior: smooth;
+}
+.arcPromo .bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.arcPromo .bg > .backdrop {
+  position: absolute;
+  inset: 0;
+}
+.arcPromo .page {
+  position: relative;
+  color: var(--body);
+  --line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --surf: color-mix(in srgb, var(--surface) 92%, transparent);
+  --rim: inset 0 1px 0 #ffffff40, 0 14px 38px -26px #0009;
+  overflow-wrap: anywhere;
+}
+.arcPromo main {
+  width: min(1270px, 89%);
+  margin: auto;
+  padding-bottom: max(24px,env(safe-area-inset-bottom));
+}
+.arcPromo h1,
+.arcPromo h2,
+.arcPromo h3,
+.arcPromo p,
+.arcPromo ol {
+  margin: 0;
+}
+.arcPromo h1,
+.arcPromo h2,
+.arcPromo h3,
+.arcPromo b,
+.arcPromo strong {
+  color: var(--ink);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.arcPromo h1 {
+  font-size: clamp(46px, 5.75vw, 89px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  margin: 26px 0 22px;
+}
+.arcPromo em {
+  font-style: normal;
+  color: var(--primary);
+  display: block;
+}
+.arcPromo h2 {
+  font-size: clamp(34px, 3.6vw, 56px);
+  letter-spacing: -0.055em;
+  margin-bottom: 28px;
+}
+.arcPromo h3 {
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+}
+.arcPromo small {
+  display: block;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--highlight);
+}
+.arcPromo button,
+.arcPromo input,
+.arcPromo select,
+.arcPromo textarea {
+  color: inherit;
+  font: inherit;
+}
+.arcPromo button,
+.arcPromo a,
+.arcPromo summary {
+  cursor: pointer;
+}
+.arcPromo button,
+.arcPromo a {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    translate 0.22s,
+    background 0.22s;
+}
+.arcPromo :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+.arcPromo .top,
+.arcPromo .top nav,
+.arcPromo .top a,
+.arcPromo .actions,
+.arcPromo .brand,
+.arcPromo .pager,
+.arcPromo .film,
+.arcPromo .aud {
+  display: flex;
+  align-items: center;
+}
+.arcPromo .top {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--base) 91%, transparent);
+  border-bottom: 1px solid var(--line);
+  padding: 9px 5.5%;
+  font-size: 14px;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+}
+.arcPromo .top b {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  font: 500 21px "Bodoni Moda";
+  max-width: 22%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.arcPromo .top a,
+.arcPromo .top button {
+  min-height: 44px;
+}
+.arcPromo .top a {
+  justify-content: center;
+  min-width: 36px;
+  gap: 7px;
+}
+.arcPromo .domain {
+  margin-left: 14px;
+  color: var(--primary);
+}
+.arcPromo .top a:hover,
+.arcPromo .top button:hover {
+  color: var(--highlight);
+  translate: 0 -2px;
+}
+.arcPromo .hero,
+.arcPromo .arcStory,
+.arcPromo .tour,
+.arcPromo .how,
+.arcPromo .faq,
+.arcPromo .enquiry,
+.arcPromo .feature {
+  display: grid;
+  grid-template-columns: 39fr 56fr;
+  gap: 5%;
+  align-items: center;
+  row-gap: 30px;
+}
+.arcPromo .hero {
+  min-height: clamp(510px, 78svh, 810px);
+  padding: 65px 0;
+}
+.arcPromo .brand {
+  gap: 15px;
+}
+.arcPromo .brand strong {
+  font-size: 20px;
+}
+.arcPromo .brand small {
+  margin-top: 4px;
+}
+.arcPromo .brand i {
+  width: 40px;
+  flex: none;
+  height: 40px;
+  position: relative;
+  transform: rotate(-25deg);
+}
+.arcPromo .brand i:after,
+.arcPromo .brand i:before {
+  content: "";
+  position: absolute;
+  inset: 2px 9px;
+  border: 6px solid var(--primary);
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 2px 3px #0008,
+    0 2px 4px #0005,
+    1px -1px 0 #fff;
+  transform: rotate(54deg);
+}
+.arcPromo .brand i:after {
+  transform: rotate(-54deg);
+  border-color: var(--highlight);
+  border-left-color: #fff;
+}
+.arcPromo .copy p {
+  font-size: clamp(17px, 1.35vw, 20px);
+  max-width: 44ch;
+}
+.arcPromo .actions,
+.arcPromo .pager {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.arcPromo .btn,
+.arcPromo .pager button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+  min-height: 49px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--primary);
+  color: var(--primaryText);
+  box-shadow:
+    var(--rim),
+    inset 0 -3px 1px #0002;
+}
+.arcPromo .ghost,
+.arcPromo .pager button {
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.arcPromo .btn:hover,
+.arcPromo .pager button:hover,
+.arcPromo .choices button:hover {
+  translate: 0 -3px;
+}
+.arcPromo .shot {
+  display: block;
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow:
+    0 0 0 1px #ffffff80,
+    0 0 0 6px color-mix(in srgb, var(--surface) 54%, transparent),
+    0 30px 54px -24px #06051799;
+  background: var(--surface);
+}
+.arcPromo .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: arcDetailFade 0.38s;
+}
+.arcPromo .shot.tall img {
+  height: clamp(260px, 24vw, 360px);
+  object-fit: contain;
+}
+.arcPromo .shot span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  border-radius: 50%;
+  background: #111623d9;
+  color: white;
+  width: 34px;
+  line-height: 34px;
+  font-size: 21px;
+}
+.arcPromo .film {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  gap: 10px;
+  padding: 9px 16px;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  margin: 24px auto 0;
+  box-shadow: var(--rim);
+}
+.arcPromo .film button {
+  width: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0.66;
+}
+.arcPromo .film img {
+  display: block;
+  width: 100%;
+  height: 34px;
+  object-fit: cover;
+  object-position: top;
+}
+.arcPromo .film [aria-pressed="true"] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  opacity: 1;
+}
+.arcPromo .film span {
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+.arcPromo .sec,
+.arcPromo .aud,
+.arcPromo .intro {
+  padding: clamp(40px, 5vw, 76px) 0;
+  border-top: 1px solid var(--line);
+}
+.arcPromo .pane,
+.arcPromo .steps,
+.arcPromo .aud,
+.arcPromo .index,
+.arcPromo .faq details,
+.arcPromo .enquiry form,
+.arcPromo .intro,
+.arcPromo .storyText {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  box-shadow: var(--rim);
+  border-radius: 22px;
+  padding: clamp(20px, 2.6vw, 40px);
+}
+.arcPromo .choices,
+.arcPromo .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+}
+.arcPromo .choices button {
+  border: 1px solid var(--line);
+  background: var(--surf);
+  border-radius: 16px;
+  text-align: left;
+  padding: 18px;
+  box-shadow: var(--rim);
+  line-height: 1.2;
+}
+.arcPromo .choices small,
+.arcPromo .steps small {
+  margin-bottom: 15px;
+}
+.arcPromo .choices button[aria-pressed="true"] {
+  background: var(--primary);
+}
+.arcPromo .choices [aria-pressed="true"] * {
+  color: var(--primaryText);
+}
+.arcPromo .feature {
+  margin-top: 18px;
+  animation: arcDetailFade 0.4s;
+}
+.arcPromo .steps {
+  list-style: none;
+  gap: 28px;
+}
+.arcPromo .aud {
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin-bottom: 50px;
+}
+.arcPromo .aud span {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.arcPromo .l2 .hero {
+  grid-template-columns: 56fr 39fr;
+}
+.arcPromo .l2 .gallery {
+  order: -1;
+}
+.arcPromo .l2 h1 {
+  font-size: clamp(40px, 4.9vw, 75px);
+}
+.arcPromo .l2 .btn {
+  border-radius: 12px;
+}
+.arcPromo .tour {
+  align-items: start;
+}
+.arcPromo .sticky {
+  position: sticky;
+  top: 22vh;
+  align-self: start;
+}
+.arcPromo .index .topic > button,
+.arcPromo summary {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 14px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 18px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.arcPromo .explain,
+.arcPromo details p {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--body);
+  animation: arcDetailFade 0.4s;
+}
+.arcPromo .index .topic > button span:last-child,
+.arcPromo summary:after {
+  margin-left: auto;
+}
+.arcPromo .index [aria-pressed="true"] {
+  color: var(--primary);
+}
+.arcPromo summary {
+  list-style: none;
+  color: var(--ink);
+}
+.arcPromo summary:after {
+  content: "+";
+}
+.arcPromo details[open] > summary:after {
+  content: "−";
+}
+.arcPromo details p {
+  margin: 0 0 20px;
+}
+.arcPromo .faq,
+.arcPromo .how {
+  align-items: start;
+  row-gap: 12px;
+}
+.arcPromo .faq details {
+  grid-column: 2;
+  padding: 0 22px;
+  border-radius: 15px;
+}
+.arcPromo .faq summary,
+.arcPromo .how details:first-child summary {
+  border: 0;
+}
+.arcPromo .faq details + details {
+  margin-top: 10px;
+}
+.arcPromo .edHero {
+  padding: 60px 0;
+}
+.arcPromo .edHero .copy {
+  display: grid;
+  grid-template-columns: 55fr 38fr;
+  column-gap: 7%;
+  align-items: end;
+}
+.arcPromo .edHero h1 {
+  grid-row: 2;
+  font-size: clamp(50px, 6.6vw, 102px);
+  margin: 24px 0 0;
+}
+.arcPromo .edHero .brand {
+  grid-column: 1/-1;
+}
+.arcPromo .l3 h1,
+.arcPromo .l3 h2,
+.arcPromo .l3 h3 {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+}
+.arcPromo .l3 em {
+  font-style: italic;
+}
+.arcPromo .edHero .gallery {
+  margin: 52px auto 0;
+  width: 91%;
+}
+.arcPromo .intro {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+}
+.arcPromo .intro p {
+  flex: 1;
+  font-size: clamp(20px, 2vw, 30px);
+}
+.arcPromo .arcStory {
+  touch-action: pan-y;
+  padding-block: 90px;
+}
+.arcPromo .storyText article {
+  animation: arcDetailFade 0.4s;
+}
+.arcPromo .storyText h2 {
+  margin: 18px 0;
+}
+.arcPromo .stack {
+  position: relative;
+  isolation: isolate;
+  margin: 5%;
+}
+.arcPromo .enquiry {
+  align-items: start;
+}
+.arcPromo .enquiry form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.arcPromo .message,
+.arcPromo form .btn,
+.arcPromo .status {
+  grid-column: 1/-1;
+}
+.arcPromo .status:empty {
+  display: none;
+}
+.arcPromo form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid var(--line);
+  background: var(--base);
+  color: var(--ink);
+  border-radius: 10px;
+  min-height: 45px;
+  font-size: 16px;
+  padding: 10px;
+}
+.arcPromo .err {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+@keyframes arcDetailFade {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+}
+.arcPromo .box {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #08090b;
+  color: #fff;
+  flex-direction: column;
+}
+.arcPromo .box[open] {
+  display: flex;
+}
+.arcPromo .box header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  align-items: center;
+}
+.arcPromo .box header span {
+  margin-right: auto;
+}
+.arcPromo .box header button {
+  min-height: 44px;
+  background: #22252b;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 14px;
+}
+.arcPromo .box > div {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+}
+.arcPromo .box img {
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.arcPromo .box img.full {
+  max-width: none;
+  max-height: none;
+}
+.arcPromo:has(.box[open]) {
+  overflow: hidden;
+}
+@media (max-width: 1050px) {
+  .arcPromo .top b {
+    display: none;
+  }
+  .arcPromo .film span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .arcPromo .hero,
+  .arcPromo .l2 .hero,
+  .arcPromo .arcStory,
+  .arcPromo .tour,
+  .arcPromo .how,
+  .arcPromo .faq,
+  .arcPromo .enquiry,
+  .arcPromo .feature,
+  .arcPromo .edHero .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 30px;
+  }
+  .arcPromo .top {
+    padding-inline: 4%;
+  }
+  .arcPromo .hero,
+  .arcPromo .edHero {
+    padding: 42px 0;
+    min-height: 0;
+  }
+  .arcPromo .l2 .gallery {
+    order: 0;
+  }
+  .arcPromo .copy,
+  .arcPromo .enquiry > div,
+  .arcPromo .how h2,
+  .arcPromo .faq h2,
+  .arcPromo .sec > h2 {
+    background: linear-gradient(
+      105deg,
+      var(--surf),
+      color-mix(in srgb, var(--surface) 80%, transparent)
+    );
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .arcPromo .edHero .copy {
+    gap: 16px;
+  }
+  .arcPromo .edHero h1,
+  .arcPromo .edHero .actions {
+    margin: 0;
+  }
+  .arcPromo .edHero .gallery {
+    width: 100%;
+    margin-top: 32px;
+  }
+  .arcPromo .faq {
+    gap: 10px;
+  }
+  .arcPromo .sticky {
+    position: static;
+    align-self: stretch;
+  }
+  .arcPromo .intro {
+    display: block;
+  }
+  .arcPromo .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .arcPromo .arcStory {
+    padding: 46px 0;
+  }
+  .arcPromo .copy p {
+    max-width: none;
+  }
+  .arcPromo .index .topic > button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .arcPromo .domain span,
+  .arcPromo .wide {
+    display: none;
+  }
+  .arcPromo .domain {
+    margin-left: 0;
+  }
+  .arcPromo .top nav {
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .arcPromo .top button {
+    flex: none;
+  }
+  .arcPromo .top a {
+    min-width: 32px;
+  }
+  .arcPromo .top {
+    font-size: 13px;
+  }
+  .arcPromo .enquiry form,
+  .arcPromo .steps {
+    grid-template-columns: 1fr;
+  }
+  .arcPromo .copy {
+    padding: 18px;
+  }
+  .arcPromo .hero,
+  .arcPromo .edHero {
+    padding: 24px 0 38px;
+  }
+  .arcPromo .btn {
+    font-size: 13px;
+    padding-inline: 14px;
+    min-height: 45px;
+    gap: 6px;
+  }
+  .arcPromo .actions {
+    gap: 7px;
+  }
+  .arcPromo .film {
+    gap: 7px;
+    padding: 9px;
+    justify-content: center;
+  }
+  .arcPromo .film button {
+    width: 49px;
+  }
+  .arcPromo .copy h1 {
+    font-size: clamp(35px, 10vw, 53px);
+  }
+  .arcPromo .choices button {
+    padding: 12px;
+    font-size: 15px;
+  }
+  .arcPromo .brand strong {
+    font-size: 17px;
+  }
+  .arcPromo .brand small {
+    font-size: 10px;
+  }
+  .arcPromo .shot span {
+    width: 27px;
+    line-height: 27px;
+    font-size: 16px;
+  }
+  .arcPromo .copy p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcPromo {
+    scroll-behavior: auto;
+  }
+  .arcPromo * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.arcPromo .edHero .summary {
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+}
+.arcPromo .edHero .summary p {
+  font-weight: 700;
+  text-wrap: balance;
+}
+@media (max-width: 900px) {
+  .arcPromo .l2 .copy {
+    display: contents;
+  }
+  .arcPromo .l2 .hero {
+    gap: 20px;
+  }
+  .arcPromo .l2 .brand,
+  .arcPromo .l2 h1 {
+    order: -2;
+  }
+  .arcPromo .l2 h1 {
+    margin: 0;
+  }
+  .arcPromo .l2 .summary {
+    padding: 20px;
+    background: var(--surf);
+    border-radius: 16px;
+  }
+  .arcPromo .l2 .hero,
+  .arcPromo .edHero {
+    position: relative;
+    isolation: isolate;
+  }
+  .arcPromo .l2 .hero:before,
+  .arcPromo .edHero:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 330px;
+    background: linear-gradient(
+      var(--base),
+      color-mix(in srgb, var(--base) 86%, transparent) 60%,
+      transparent
+    );
+    z-index: -1;
+  }
+  .arcPromo .edHero .copy {
+    text-align: center;
+    background: none;
+    padding: 10px 0;
+  }
+  .arcPromo .edHero .brand,
+  .arcPromo .edHero .actions {
+    justify-content: center;
+  }
+  .arcPromo .edHero .actions {
+    margin-top: 18px;
+  }
+  .arcPromo .edHero .copy h1 {
+    font-size: clamp(40px, 12.5vw, 68px);
+  }
+  .arcPromo .edHero .summary p {
+    margin: auto;
+  }
+  .arcPromo .copy .btn {
+    padding-inline: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 620px) {
+}
+.arcPromo {
+  scroll-padding-top: 136px;
+}
+.arcPromo .support {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  align-items: start;
+  gap: clamp(18px, 3vw, 48px);
+  padding: 28px 0 0;
+}
+.arcPromo .support .sec {
+  display: block;
+  padding: clamp(20px, 2.3vw, 34px);
+  border-radius: 22px;
+  background: var(--surf);
+  box-shadow: var(--rim);
+  border: 1px solid var(--line);
+}
+.arcPromo .support .sec:only-child {
+  grid-column: 1/-1;
+  width: min(100%, 710px);
+  margin: auto;
+}
+.arcPromo .support .faq details,
+.arcPromo .support .enquiry form,
+.arcPromo .support .enquiry > div,
+.arcPromo .support .faq h2 {
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.arcPromo .support .faq details {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.arcPromo .support h2 {
+  font-size: clamp(29px, 2.85vw, 42px);
+  margin: 0 0 20px;
+  letter-spacing: -0.035em;
+}
+.arcPromo .support .enquiry h2 {
+  margin-bottom: 8px;
+}
+.arcPromo .support .enquiry > div p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.arcPromo .support .enquiry form {
+  gap: 12px 16px;
+}
+.arcPromo .support summary {
+  font-size: 17px;
+  align-items: center;
+  gap: 16px;
+}
+.arcPromo .support summary:after,
+.arcPromo .how summary:after {
+  color: var(--primary);
+  font-size: 21px;
+  line-height: 1;
+}
+.arcPromo .support details[open] summary,
+.arcPromo .how details[open] summary {
+  color: var(--primary);
+}
+.arcPromo .support details p {
+  max-width: 48ch;
+}
+.arcPromo .support textarea {
+  resize: vertical;
+}
+@media (min-width: 901px) {
+  .arcPromo .l2 .how {
+    grid-template-columns: 56fr 39fr;
+    align-items: center;
+  }
+  .arcPromo .l2 .how .pane {
+    grid-area: 1/1;
+  }
+  .arcPromo .l2 .how h2 {
+    grid-area: 1/2;
+    margin: 0;
+  }
+  .arcPromo .edHero .copy {
+    display: block;
+    width: 49%;
+  }
+  .arcPromo .edHero .copy h1 {
+    font-size: clamp(48px, 5.25vw, 84px);
+    margin: 24px 0 18px;
+  }
+  .arcPromo .edHero .summary p {
+    text-wrap: pretty;
+    font-weight: 400;
+  }
+  .arcPromo .edHero .actions {
+    margin-top: 20px;
+  }
+  .arcPromo .edHero .gallery {
+    width: 100%;
+    margin-top: 42px;
+  }
+  .arcPromo .edHero {
+    padding-top: clamp(32px, 6vh, 70px);
+  }
+}
+@media (max-width: 900px) {
+  .arcPromo .support {
+    grid-template-columns: 1fr;
+  }
+  .arcPromo .edHero .copy {
+    background: var(--surf);
+    padding: 22px;
+  }
+  .arcPromo .edHero:before {
+    display: none;
+  }
+  .arcPromo .support .faq,
+  .arcPromo .support .enquiry {
+    width: 100%;
+  }
+}
+@media (max-height: 680px) and (min-width: 901px) {
+  .arcPromo .support .sec {
+    padding: 20px 24px;
+  }
+  .arcPromo .support .enquiry form {
+    gap: 9px 16px;
+  }
+  .arcPromo .support .enquiry > div p {
+    margin-bottom: 12px;
+  }
+  .arcPromo .support form :is(input, textarea, select) {
+    margin-top: 4px;
+    min-height: 40px;
+    padding: 7px 10px;
+  }
+  .arcPromo .support form textarea {
+    height: 78px;
+  }
+}
+/* About and feature guides */
+.arcPromo .reasons,
+.arcPromo .paths,
+.arcPromo .evidence,
+.arcPromo .featureActions,
+.arcPromo .pathOptions,
+.arcPromo .go {
+  display: flex;
+  align-items: center;
+}
+.arcPromo .reasons {
+  justify-content: space-between;
+  gap: 6%;
+}
+.arcPromo .reasonIntro {
+  flex: 1;
+}
+.arcPromo .reasonIntro h2,
+.arcPromo .paths h2 {
+  margin: 15px 0 20px;
+}
+.arcPromo .perks {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  column-gap: 28px;
+  align-items: start;
+  border: 1px solid var(--line);
+  background: var(--surf);
+  border-radius: 24px;
+  padding: 6px 28px;
+  box-shadow: var(--rim);
+}
+.arcPromo .perks details:first-child summary {
+  border: 0;
+}
+.arcPromo .perks summary {
+  align-items: center;
+}
+.arcPromo .perks details p {
+  margin-left: 58px;
+  max-width: 50ch;
+}
+.arcPromo .jewel {
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: linear-gradient(
+    145deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 76%, var(--base))
+  );
+  color: var(--primaryText);
+  box-shadow:
+    inset 1px 2px 1px #fff7,
+    inset -1px -3px 2px #0003,
+    0 7px 14px -7px #0009;
+  transition: transform 0.3s;
+}
+.arcPromo .jewel svg {
+  width: 22px;
+  height: 22px;
+}
+.arcPromo .perks summary:hover .jewel,
+.arcPromo .perks details[open] .jewel {
+  transform: perspective(170px) rotateY(-20deg) rotate(-6deg);
+}
+.arcPromo .l2 .reasons {
+  flex-direction: row-reverse;
+}
+.arcPromo .l3 .reasons {
+  align-items: start;
+}
+.arcPromo .paths,
+.arcPromo .evidence {
+  padding: clamp(22px, 3vw, 42px);
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  gap: 4%;
+  box-shadow: var(--rim);
+}
+.arcPromo .paths {
+  margin: 28px 0 48px;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--surface) 88%, var(--primary)),
+    var(--surf) 65%
+  );
+}
+.arcPromo .paths > div:first-child {
+  flex: 1.15;
+}
+.arcPromo .paths > div + div {
+  flex: 1;
+  padding-left: 4%;
+  border-left: 1px solid var(--line);
+}
+.arcPromo .paths article,
+.arcPromo .topicBody,
+.arcPromo .guideImage {
+  animation: arcDetailFade 0.32s;
+}
+.arcPromo .pathOptions,
+.arcPromo .featureActions {
+  flex-wrap: wrap;
+  gap: 9px 12px;
+}
+.arcPromo .pathOptions button {
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: bold;
+}
+.arcPromo .pathOptions button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primaryText);
+}
+.arcPromo .pathOptions button:hover {
+  border-color: var(--primary);
+}
+.arcPromo .go,
+.arcPromo .featureActions a {
+  color: var(--primary);
+  font-size: 15px;
+  gap: 10px;
+  font-weight: 800;
+  min-height: 42px;
+}
+.arcPromo .go:hover,
+.arcPromo .featureActions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.arcPromo .go span {
+  font-size: 20px;
+}
+.arcPromo .paths .go,
+.arcPromo .featureActions {
+  margin-top: 14px;
+}
+.arcPromo .featureActions a {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 10px;
+  border-left: 1px solid var(--line);
+}
+.arcPromo .choices button {
+  position: relative;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.arcPromo .choices button:hover {
+  transform: perspective(600px) rotateX(6deg);
+}
+.arcPromo .choices button:after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: var(--highlight);
+}
+.arcPromo .choices [aria-pressed="true"]:after {
+  content: "✓";
+  color: var(--primaryText);
+}
+.arcPromo .choices button[aria-pressed="true"] {
+  box-shadow:
+    var(--rim),
+    inset 0 -4px 1px #0002;
+}
+.arcPromo .guideImage {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px -20px #0009;
+}
+.arcPromo .focusCrop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.arcPromo .enlarge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.arcPromo .enlarge img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+.arcPromo .enlarge span {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+  background: #161821de;
+  color: white;
+  font-size: 20px;
+}
+.arcPromo .spot {
+  position: absolute;
+  translate: -50% -50%;
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--primaryText);
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--primaryText),
+    0 0 0 8px color-mix(in srgb, var(--primary) 35%, transparent),
+    0 5px 12px #0006;
+  transition: scale 0.2s;
+}
+.arcPromo .spot:hover {
+  scale: 1.13;
+}
+.arcPromo .spot[aria-expanded="true"] {
+  color: var(--primary);
+  background: var(--primaryText);
+}
+.arcPromo .focusCrop button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+.arcPromo .guideImage figcaption button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 18px;
+  min-height: 46px;
+}
+.arcPromo .guideImage figcaption span {
+  margin-left: auto;
+  font-size: 19px;
+  line-height: 1;
+}
+.arcPromo .guideImage figcaption p {
+  padding: 0 18px 18px;
+  font-size: 15px;
+  animation: arcDetailFade 0.26s;
+}
+.arcPromo .artIcon {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  color: var(--primary);
+}
+.arcPromo .artIcon svg {
+  width: 86px;
+  height: 86px;
+}
+.arcPromo .inlineView {
+  display: none;
+}
+.arcPromo .topic button {
+  align-items: center;
+}
+.arcPromo .topic button small {
+  flex: none;
+}
+.arcPromo .topicBody {
+  padding: 0 0 15px 32px;
+  font-size: 16px;
+}
+.arcPromo .topic [aria-expanded="true"] {
+  color: var(--primary);
+}
+.arcPromo .l2 .sticky {
+  top: max(145px, 22vh);
+}
+.arcPromo .evidence {
+  gap: 18px;
+  padding: 22px 28px;
+}
+.arcPromo .evidence > svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--highlight);
+}
+.arcPromo .evidence div {
+  flex: 1;
+}
+.arcPromo .evidence p {
+  font-size: 15px;
+  margin-top: 3px;
+  max-width: 78ch;
+}
+.arcPromo .steps li {
+  position: relative;
+}
+.arcPromo .steps li:not(:last-child):before {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  position: absolute;
+  left: 42px;
+  right: 0;
+  top: 9px;
+}
+.arcPromo #walk:focus {
+  outline: none;
+}
+@media (max-width: 900px) {
+  .arcPromo .reasons,
+  .arcPromo .l2 .reasons,
+  .arcPromo .paths,
+  .arcPromo .evidence {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .arcPromo .reasonIntro {
+    padding: 22px;
+    background: var(--surf);
+    border-radius: 20px;
+  }
+  .arcPromo .perks {
+    width: 100%;
+  }
+  .arcPromo .paths > div + div {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 0;
+  }
+  .arcPromo .topicBody {
+    padding-left: 0;
+  }
+  .arcPromo .inlineView {
+    display: block;
+    margin-top: 12px;
+  }
+  .arcPromo .tour .sticky {
+    display: none;
+  }
+  .arcPromo .evidence {
+    gap: 10px;
+  }
+  .arcPromo .go {
+    text-align: left;
+  }
+}
+@media (max-width: 600px) {
+  .arcPromo .perks {
+    padding: 0 16px;
+  }
+  .arcPromo .perks summary {
+    font-size: 16px;
+    gap: 10px;
+  }
+  .arcPromo .perks details p {
+    margin-left: 0;
+  }
+  .arcPromo .pathOptions button {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .arcPromo .pathOptions {
+    gap: 8px;
+  }
+  .arcPromo .feature.pane {
+    padding: 15px;
+    gap: 15px;
+  }
+  .arcPromo .choices button:after {
+    right: 10px;
+    top: 7px;
+  }
+  .arcPromo .featureActions a {
+    padding: 0;
+    border: 0;
+  }
+  .arcPromo .stack {
+    margin: 0 3%;
+  }
+  .arcPromo .spot {
+    width: 26px;
+    height: 26px;
+    font-size: 18px;
+  }
+  .arcPromo .enlarge span {
+    width: 26px;
+    line-height: 26px;
+    font-size: 17px;
+    top: 4px;
+    right: 4px;
+  }
+}
+/* Keep the zoom affordance off the text in shallow, wide shots. */
+.arcPromo .focusCrop .enlarge span {
+  width: 26px;
+  line-height: 26px;
+  font-size: 17px;
+  top: 5px;
+  right: 5px;
+}
+.arcPromo .focusCrop {
+  container-type: inline-size;
+}
+@container (max-width:420px) {
+  .arcPromo .spot {
+    width: 21px;
+    height: 21px;
+    font-size: 16px;
+    box-shadow:
+      0 0 0 1px var(--primaryText),
+      0 0 0 4px color-mix(in srgb, var(--primary) 40%, transparent);
+  }
+  .arcPromo .spot:before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+  .arcPromo .focusCrop .enlarge span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcPromo .perks details[open] p,
+  .arcPromo .faq details[open] p,
+  .arcPromo .how details[open] p {
+    animation: answer 0.24s ease-out;
+  }
+  @keyframes answer {
+    from {
+      opacity: 0.25;
+      translate: 0 -5px;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .arcPromo .l2 .topicBody .guideImage {
+    width: 100%;
+  }
+  .arcPromo .index .topic > button {
+    gap: 11px;
+  }
+  .arcPromo .index .topic > button span:last-child {
+    flex: none;
+  }
+}
+.arcPromo .reasons .reasonIntro:only-child {
+  max-width: 60ch;
+}
+.arcPromo .stack:has(.artIcon):after,
+.arcPromo .stack:has(.artIcon):before {
+  display: none;
+}
+/* Keep the scene clear of both sticky bars. */
+.arcPromo .bg .backdrop .art{inset:calc(63px + 4%) 0 4%}
+.arcPromo .bg .backdrop .focus{top:calc(50% + 31px);width:min(48vw,calc(90dvh - 112px))}
+@media(min-width:901px){
+ .arcPromo .edHero,.arcPromo .l2 .hero{display:grid;grid-template-columns:39fr 56fr;align-items:center;gap:5%;padding-block:clamp(32px,6vh,70px);min-height:clamp(440px,calc(100svh - 63px),780px)}
+ .arcPromo .edHero .copy,.arcPromo .edHero .gallery{width:100%;margin:0}
+ .arcPromo .edHero .copy h1{font-size:clamp(44px,5vw,78px)}
+ .arcPromo .l2 .gallery{order:0}
+ .arcPromo .l2 .reasons{flex-direction:row}
+ .arcPromo .l2 .how{grid-template-columns:39fr 56fr}
+ .arcPromo .l2 .how h2{grid-area:1/1}
+ .arcPromo .l2 .how .pane{grid-area:1/2}
+ .arcPromo .support{align-items:stretch}
+ .arcPromo .support .faq{display:flex;flex-direction:column}
+ .arcPromo .support .faq>div{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+ .arcPromo .support .faq details{flex:1;display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-height:680px) and (min-width:901px){
+ .arcPromo .hero,.arcPromo .edHero{padding-block:26px;min-height:calc(100svh - 63px)}
+ .arcPromo .film{margin-top:16px}
+ .arcPromo .copy h1{font-size:clamp(42px,4.8vw,68px);margin:16px 0}
+}
+.arcPromo .film{padding:7px 10px;gap:12px;border-radius:14px}
+.arcPromo .support{align-items:center;padding-block:clamp(40px,5vw,72px) 16px;gap:clamp(30px,5vw,80px)}
+.arcPromo .support .sec{padding:clamp(22px,2.6vw,38px)}
+.arcPromo .support .faq,.arcPromo .support .faq>div,.arcPromo .support .faq details{display:block}
+.arcPromo .support .faq details summary{padding-block:21px}
+.arcPromo .support .faq details:last-child:not([open]) summary{padding-bottom:4px}
+.arcPromo .support h2{font-size:clamp(27px,2.45vw,38px)}
+.arcPromo .support .enquiry form{gap:16px 20px}
+.arcPromo .support .enquiry>div p{margin-bottom:23px}
+.arcPromo .support form :is(input,select,textarea){margin-top:8px;min-height:44px}
+.arcPromo .arcStory .stack:before,.arcPromo .arcStory .stack:after{display:none}
+.arcPromo .arcStory .stack{margin:0;width:100%}
+.arcPromo .arcStory .storyText{background:none;box-shadow:none;padding:0;border:none}
+.arcPromo .arcStory{background:var(--surf);border-radius:24px;border:1px solid var(--line);padding:clamp(22px,4vw,56px);margin-bottom:48px;grid-template-columns:1fr 1fr}
+.arcPromo .arcStory .guideImage{max-width:100%;margin:auto}
+.arcPromo .guideImage.compactCrop{max-width:315px;margin:auto}
+.arcPromo .pager button{padding:0 16px;min-height:44px;font-size:14px}
+.arcPromo .pager button:last-child{color:var(--primaryText);background:var(--primary)}
+@media(max-width:900px){.arcPromo .arcStory .pager{margin-top:0}.arcPromo .storyText{display:contents}.arcPromo .arcStory .stack{order:2}.arcPromo .arcStory .pager{order:3}.arcPromo .arcStory{gap:18px}.arcPromo .storyText h2{margin-top:0}.arcPromo .support{gap:24px}.arcPromo .pager button{padding:0 11px;font-size:13px}}
+
+dialog.arcPromo{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:auto;overscroll-behavior:contain;scroll-padding-top:80px}
+.arcPromo .page h1,.arcPromo .page h2{font-family:'DM Sans',sans-serif;font-weight:800}
+.arcPromo .page.l3 h1,.arcPromo .page.l3 h2{font-family:'Bodoni Moda',serif;font-weight:500}
+.arcPromo .page .top{top:0}
+.arcPromo .arcStory{position:relative}
+
+/* stable 16:9 gallery: any source ratio fits without stretching or cropping */
+.arcPromo .gallery .shot { aspect-ratio: 16/9; }
+.arcPromo .gallery .shot img { width: 100%; height: 100%; object-fit: contain; }
+.arcPromo .edHero { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 5%; align-items: center; }
+.arcPromo .edHero .copy { display: block; }
+.arcPromo .edHero h1 { font-size: clamp(40px,4.8vw,76px); }
+.arcPromo .edHero .gallery { width: 100%; margin: 0; }
+.arcPromo .siteLogo { width: 56px; height: 56px; flex: none; display: grid; place-items: center; object-fit: contain; padding: 6px; border-radius: 14px; background: #fff; color: #111; font-weight: 800; border: 1px solid var(--line); }
+.arcPromo .reasons.pictured { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; align-items: center; }
+.arcPromo .reasons.pictured > .perks { grid-column: 1/-1; }
+.arcPromo .aboutShot { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.arcPromo .dimIcon { display: inline-grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 22px; background: var(--primary); color: var(--primaryText); box-shadow: inset 0 2px 0 #fff6, inset 0 -5px 0 #0003, 0 14px 24px -14px #0008; animation: arcFloat 5s ease-in-out infinite; }
+.arcPromo .dimIcon svg { width: 46%; height: 46%; }
+.arcPromo .featurePanel { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 18px; padding: clamp(20px,2.6vw,40px); background: var(--surf); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--rim); animation: arcDetailFade .4s; }
+.arcPromo .featurePanel > div { flex: 1 1 260px; }
+.arcPromo .index .topic > button { align-items: center; }
+.arcPromo .index .dimIcon { width: 40px; height: 40px; border-radius: 12px; animation: none; }
+.arcPromo .storyArt { display: grid; place-items: center; }
+.arcPromo .storyArt .dimIcon { width: min(220px,60%); height: auto; aspect-ratio: 1; border-radius: 28%; }
+@keyframes arcFloat { 50% { transform: translateY(-5px) rotate(-3deg); } }
+@media (max-width:900px) {
+  .arcPromo .edHero, .arcPromo .reasons.pictured { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .arcPromo .dimIcon { animation: none; } }
+.arcPromo img.siteLogo { width: auto; min-width: 56px; max-width: 180px; }
+.arcPromo .perkTitle { display: flex; align-items: center; gap: 14px; padding: 18px 0 8px; font-weight: 700; color: var(--ink); }
+.arcPromo .perks p { margin: 0 0 20px; }
+.arcPromo .index .topic > button span:last-child { margin-left: 0; margin-right: auto; }
+
+/* Detail pages share a compact rhythm and the existing theme palette. */
+.arcPromo main { --space:clamp(24px,3vw,44px) }
+.arcPromo .page main > :is(.hero,.edHero) {min-height:0;padding-block:var(--space);row-gap:22px}
+.arcPromo .page img.siteLogo {background:none;padding:0;border:none;border-radius:0;width:auto;max-width:min(39%,174px);height:54px}
+.arcPromo .page .copy h1{font-size:clamp(42px,4.65vw,74px);line-height:1.04;letter-spacing:-.05em}
+.arcPromo .page.l3 .copy h1{letter-spacing:-.045em;line-height:1.13}
+.arcPromo main > .sec:not(.arcStory){padding-block:var(--space)}
+.arcPromo .paths,.arcPromo .arcStory{margin:0 0 var(--space)}
+.arcPromo .evidence{padding:16px 22px}
+.arcPromo .support{align-items:start;padding-block:var(--space) 0;gap:var(--space)}
+.arcPromo .answers>.btn{margin-top:18px}
+.arcPromo .tour .featurePanel{margin:0;display:grid;gap:16px}
+.arcPromo .tour .index .topic>button{padding-block:12px}
+.arcPromo .featurePanel p{margin:10px 0;line-height:1.6}
+.arcPromo .storyArt{isolation:isolate;position:relative;perspective:700px}
+.arcPromo .storyArt .folio{position:absolute;font:500 clamp(120px,16vw,235px)/1 'Bodoni Moda',serif;opacity:.15;z-index:-1}
+.arcPromo .storyArt .dimIcon{width:clamp(88px,10vw,144px);transform:rotateY(-18deg) rotateZ(7deg)}
+.arcPromo .index button[aria-pressed=true] .dimIcon{background:var(--primaryText);color:var(--primary)}
+.arcPromo .perks p{margin-bottom:15px}
+@media(min-width:901px){
+ .arcPromo .perks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .arcPromo .l2 .how{display:block}
+ .arcPromo .l2 .how h2{margin-bottom:18px}
+ .arcPromo .l2 .how .pane{padding-block:16px}
+ .arcPromo .l2 .tour{align-items:start}
+ .arcPromo .l2 .sticky{top:84px}
+}
+@media(max-width:1050px) and (min-width:761px){.arcPromo .top b{display:block;font-size:17px}.arcPromo .top .domain span{display:none}}
+@media(max-width:900px){
+ .arcPromo .page .copy h1{font-size:clamp(32px,8.9vw,54px)}
+ .arcPromo .page img.siteLogo{height:42px}
+ .arcPromo .reasons.pictured{gap:16px}
+ .arcPromo .arcStory{grid-template-columns:1fr;gap:16px}
+ .arcPromo .arcStory .storyArt{order:2;margin-block:12px}
+ .arcPromo .tour .topic .featurePanel{display:block;margin-bottom:14px;padding:16px;box-shadow:none}
+ .arcPromo .topic .featurePanel .dimIcon{display:none}
+ .arcPromo .tour .index{padding:18px}
+ .arcPromo .steps{gap:18px;padding:20px}
+ .arcPromo .perks{padding:6px 18px}
+ .arcPromo main>.sec>h2{margin-bottom:12px}
+ .arcPromo .answers>.btn{width:100%}
+}
+@media(max-width:760px){
+ .arcPromo .page .top{display:grid;grid-template-columns:1fr 2fr;row-gap:2px;padding-block:4px}
+ .arcPromo .top b{display:block;position:static;grid-area:1/1/2/-1;max-width:100%;translate:none;text-align:center;font:600 15px 'DM Sans',sans-serif}
+ .arcPromo .top nav{justify-self:end;gap:2px}
+ .arcPromo .top .domain span,.arcPromo .top .wide{display:none}
+ .arcPromo .top a{width:34px}
+ dialog.arcPromo{scroll-padding-top:90px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .arcPromo .storyArt .dimIcon,.arcPromo .in .perkTitle .jewel{animation:detailEnter .46s ease-out}
+ .arcPromo .perkTitle .jewel,.arcPromo .dimIcon svg{transition:transform .25s}
+ .arcPromo .perks>div:is(:hover,:active) .jewel,.arcPromo button:is(:hover,:focus-visible,:active) .dimIcon svg{transform:perspective(180px) rotateY(-24deg) scale(1.12)}
+}
+@keyframes detailEnter{from{opacity:0;transform:perspective(440px) translateY(10px) rotateY(65deg)}}
+@media(prefers-reduced-motion:reduce){.arcPromo *{animation:none!important;transition:none!important}.arcPromo{scroll-behavior:auto}}
+
+/* Hero compositions */
+.arcPromo .page{--raised:color-mix(in srgb,var(--surface) 81%,var(--ink));--edge:color-mix(in srgb,var(--ink) 40%,var(--surface))}
+.arcPromo .page .copy h1 em{display:block;color:var(--primary)}
+.arcPromo .page.l1 .copy h1{font-size:clamp(30px,4.35vw,64px)}
+.arcPromo .page.l2 .copy h1{font-size:clamp(38px,5vw,76px);margin:16px 0}
+.arcPromo .quickFeatures{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.arcPromo .page .quickFeatures button{font-size:14px;padding:8px 13px}
+.arcPromo .quickFeatures span{margin-left:4px}
+.arcPromo .page .brand img{max-width:44%;height:46px}
+@media(min-width:901px){
+ .arcPromo .l1 .hero{grid-template-columns:43fr 53fr;gap:4%}
+ .arcPromo .l2 .hero{grid-template-columns:51fr 43fr;gap:6%}
+ .arcPromo .l2 .gallery{order:-1}
+ .arcPromo .l2 .copy{padding:clamp(20px,2.4vw,36px);border-radius:25px;background:var(--surf);box-shadow:var(--rim)}
+ .arcPromo .l3 .edHero{grid-template-columns:50fr 46fr;gap:4%}
+ .arcPromo .l3 .edHero .gallery{width:95%;transform:perspective(1300px) rotateY(-6deg) rotateZ(1deg);box-shadow:0 22px 40px -18px #0009;border-radius:20px}
+ .arcPromo .page.l3 .copy h1{font-size:clamp(38px,5vw,74px);margin:22px 0}
+ .arcPromo .l3 .copy p{max-width:38ch}
+}
+@media(max-width:900px){
+ .arcPromo .page.l1 .copy h1,.arcPromo .page.l3 .copy h1{font-size:clamp(26px,8.2vw,54px)}
+ .arcPromo .l2 .hero .gallery{order:-3}
+ .arcPromo .l2 .hero .copy{display:block;background:var(--surf);padding:18px;border-radius:20px}
+ .arcPromo .l2 .copy .summary{padding:0;background:none}
+ .arcPromo .l2 .copy .brand strong{display:none}
+ .arcPromo .page .brand{flex-wrap:wrap;gap:10px}
+ .arcPromo .page .brand small{letter-spacing:.08em}
+}
+/* Individual benefit cards */
+.arcPromo .page .perks{background:none;box-shadow:none;border:0;padding:0;gap:clamp(14px,1.45vw,24px);align-items:stretch;perspective:1200px}
+.arcPromo .benefit{position:relative;isolation:isolate;border-radius:23px;padding:clamp(20px,2vw,32px);border:1px solid var(--line);background:radial-gradient(ellipse at 4% 0%,color-mix(in srgb,var(--primary) 14%,transparent),transparent 72%),var(--surf);box-shadow:var(--rim);transition:transform .32s,border-color .32s}
+.arcPromo .benefit:after{content:"";position:absolute;top:0;left:10%;width:48%;height:1px;background:linear-gradient(90deg,transparent,var(--primary),transparent)}
+.arcPromo .benefit .perkTitle{display:block;padding:0;margin:0 0 10px;font-size:clamp(20px,1.6vw,25px);line-height:1.21;letter-spacing:-.028em;text-wrap:balance}
+.arcPromo .benefit .jewel{display:grid;place-items:center;width:54px;height:54px;margin:0 0 24px;border-radius:16px;transform:rotate(-7deg);background:linear-gradient(145deg,color-mix(in srgb,var(--primary),white 22%),var(--primary));color:var(--primaryText);box-shadow:inset 1px 2px 2px #fff7,inset -2px -3px 4px #0002,0 4px var(--edge),0 12px 20px -7px #0006}
+.arcPromo .benefit:nth-child(2) .jewel{transform:rotate(6deg)}
+.arcPromo .benefit .jewel svg{width:26px;height:26px}
+.arcPromo .benefit p{margin:0;line-height:1.58;font-size:16px}
+@media(max-width:900px){.arcPromo .perks{grid-template-columns:1fr}.arcPromo .benefit .perkTitle{display:flex;align-items:center}.arcPromo .benefit .jewel{width:42px;height:42px;margin:0 2px 5px 0;flex:none}}
+/* Solid control surfaces stay visible over moving scenes. */
+.arcPromo .page :is(.ghost,.go,.featureActions a,.pathOptions button,.quickFeatures button,.choices button,.top>button,.pager>button,.index .topic>button){
+ background:var(--raised);color:var(--ink);border:1px solid var(--edge);box-shadow:inset 0 1px #ffffff25,0 4px 9px -6px #0007;transition:background .2s,translate .2s,box-shadow .2s
+}
+.arcPromo .page :is(.go,.featureActions a,.quickFeatures button,.top>button){display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;border-radius:30px;min-height:42px;font-weight:600}
+.arcPromo .page .top>button{font-size:14px;min-height:36px;padding:6px 14px}
+.arcPromo .page .index .topic>button{border-radius:14px;padding:10px 13px;margin-top:8px}
+.arcPromo .page :is(.pathOptions button,.choices button,.index .topic>button)[aria-pressed=true],.arcPromo .page .pager>button:last-child{background:var(--primary);color:var(--primaryText);border-color:var(--primary)}
+.arcPromo .page .index button[aria-pressed=true] span:last-child{color:inherit}
+.arcPromo .page :is(.btn,.go,.pager>button,.quickFeatures button,.top>button,.pathOptions button):hover{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary);text-decoration:none}
+.arcPromo .page :is(button,a,summary):focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.arcPromo .page :is(.btn,button):active{translate:0 2px}
+/* Illustrated editorial carousel */
+.arcPromo .l3 .arcStory{grid-template-columns:55fr 41fr;gap:4%;background:radial-gradient(ellipse at 84% 45%,color-mix(in srgb,var(--primary) 16%,transparent),transparent 49%),var(--surf)}
+.arcPromo .storyText .go{margin-top:18px}
+.arcPromo .page .pager>button{min-height:44px;padding:0 16px}
+.arcPromo .featureScene{position:relative;width:min(100%,340px);aspect-ratio:1.12;perspective:850px;isolation:isolate}
+.arcPromo .orbitLine{position:absolute;inset:19% 1%;border-radius:100%;border:1px solid var(--edge);transform:rotate(-31deg);box-shadow:0 0 0 14px color-mix(in srgb,var(--primary) 4%,transparent)}
+.arcPromo .scenePlate,.arcPromo .sceneChip{position:absolute;display:grid;place-items:center;aspect-ratio:1;border-radius:26%;box-shadow:inset 2px 3px 4px #fffa,inset -3px -5px 5px #0002,0 7px var(--edge),0 26px 38px -10px #0007}
+.arcPromo .scenePlate{width:54%;top:17%;left:22%;transform:rotateY(-18deg) rotateZ(-10deg);color:var(--primaryText);background:linear-gradient(140deg,color-mix(in srgb,var(--primary),white 22%),var(--primary) 58%,color-mix(in srgb,var(--primary),black 17%))}
+.arcPromo .scenePlate:before,.arcPromo .scenePlate:after{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--edge);border-radius:inherit;transform:rotate(17deg) translate(9%,-5%);background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.arcPromo .scenePlate:after{transform:rotate(28deg) translate(14%,-6%);background:transparent}
+.arcPromo .sceneChip{width:25%;top:57%;left:61%;background:var(--raised);color:var(--ink);transform:rotate(13deg)}
+.arcPromo .featureScene svg{width:62%;height:62%}
+.arcPromo .sceneGem{position:absolute;width:10%;aspect-ratio:1;left:10%;top:62%;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,var(--primary) 35%,var(--base));box-shadow:0 8px 14px #0004}
+@media(max-width:900px){
+ .arcPromo .l3 .arcStory{grid-template-columns:1fr;gap:12px}
+ .arcPromo .arcStory .storyText{display:contents}
+ .arcPromo .l3 .arcStory .storyArt{order:1;margin:0}
+ .arcPromo .featureScene{width:195px}
+ .arcPromo .l3 .arcStory article{order:2}
+ .arcPromo .page .pager>button{padding:0 12px;font-size:14px}
+ .arcPromo .page .top>button{padding:5px 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .arcPromo .in .benefit{animation:riseBenefit .55s var(--delay) backwards}
+ .arcPromo .benefit:is(:hover,:active){transform:translateY(-5px) rotateX(3deg);border-color:var(--edge)}
+ .arcPromo .in .benefit .jewel{animation:driftBenefit 4s var(--delay) ease-in-out infinite}
+ .arcPromo .in .featureScene{animation:turnScene .5s ease-out}
+ .arcPromo .sceneChip,.arcPromo .sceneGem{animation:driftBenefit 3.5s ease-in-out infinite alternate}
+ .arcPromo .sceneGem{animation-delay:-1.6s}
+}
+@keyframes riseBenefit{from{opacity:0;transform:translateY(16px) rotateX(-7deg)}}
+@keyframes driftBenefit{50%{translate:0 -5px}}
+@keyframes turnScene{from{opacity:0;transform:translateX(15px) rotateY(25deg)}}
+
+.arcPromo .arcStory .storyNav{grid-column:1/-1;order:4;display:flex;align-items:center;justify-content:center;gap:8px;justify-self:center;max-width:100%;margin-top:12px}
+.arcPromo .l3 .arcStory{row-gap:12px}
+.arcPromo .storyNav button{display:grid;place-items:center;color:var(--ink);width:42px;height:42px;padding:0;border-radius:50%;font-size:25px;line-height:1}
+.arcPromo .storyNav button:hover{background:var(--raised)}
+.arcPromo .storyProgress{display:flex;flex-wrap:wrap;justify-content:center}
+.arcPromo .storyProgress button{width:26px;font-size:0}
+.arcPromo .storyProgress button:before{content:"";width:8px;height:8px;border-radius:10px;background:var(--edge);transition:width .2s}
+.arcPromo .storyProgress button[aria-pressed=true]:before{width:21px;background:var(--primary)}
+
+/* Keep related choices aligned, even when one label needs two lines. */
+.arcPromo .page :is(.pathOptions,.quickFeatures){
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+ container-type:inline-size
+}
+.arcPromo .page :is(.pathOptions,.quickFeatures) button{
+ width:100%;border-radius:14px;min-height:48px;
+ padding:10px 7px;font-size:clamp(13px,3.2cqw,15px);line-height:1.25;
+ text-align:center;text-wrap:balance;overflow-wrap:anywhere;gap:4px
+}
+.arcPromo .page .quickFeatures button{flex-direction:column;gap:5px;justify-content:flex-end}
+.arcPromo .page .quickFeatures span{margin:0;line-height:1}
+@container (max-width:355px){
+ .arcPromo .page :is(.pathOptions,.quickFeatures) button{grid-column:1/-1;flex-direction:row;min-height:44px;font-size:14px;padding:9px 14px}
+ .arcPromo .page .quickFeatures button{justify-content:space-between}
+}
+
+.arcPromo .page .copy:has(.inlineHeadline){container-type:inline-size}
+.arcPromo .page:is(.l1,.l3) .copy h1.inlineHeadline{
+ font-size:min(11cqw,70px);line-height:1.18;letter-spacing:-.045em;text-wrap:pretty
+}
+.arcPromo .page .copy h1.inlineHeadline em{display:inline}
+
+.arcPromo .page .top>button .wide{margin-left:.27em}
+.arcPromo .l3 .arcStory{padding-block:clamp(18px,2.1vw,32px);row-gap:6px}
+.arcPromo .arcStory .storyNav{margin-top:0}
+.arcPromo .arcStory .featureCopy{display:grid;order:2}
+.arcPromo .featureCopy article{grid-area:1/1;align-self:center}
+.arcPromo .featureCopy article[aria-hidden=true]{visibility:hidden;animation:none;pointer-events:none}
+.arcPromo .featureCopy h2{margin:12px 0}
+@media(min-width:901px){.arcPromo .arcStory .featureScene{width:min(100%,285px)}}
+@media(max-width:900px){.arcPromo .arcStory .featureScene{width:160px}}
+.arcPromo .page .quickFeatures button{padding:8px 5px;gap:4px}
+.arcPromo .page .quickFeatures .quickLabel{line-height:1.2;display:grid;align-items:center;flex:1}
+@container (max-width:355px){
+ .arcPromo .page .quickFeatures button{padding-inline:14px}
+ .arcPromo .page .quickFeatures .quickLabel{text-align:left}
+}
