@@ -20,19 +20,19 @@ function Shot({ s, i = 0, open, className }) {
 }
 const Visit = ({ s, children }) =>
   safe(s.url) ? (
-    <a className="btn" href={s.url} target="_blank" rel="noreferrer">
+    <a className="btn" href={s.url} target="_blank" rel="noopener noreferrer">
       {children || s.primary || "Visit website"}
       <Icon name="arrow" />
     </a>
   ) : null;
-const Ask = () => (
+const Ask = ({s}) => s.enquiry?.mode==="off" ? null : (
   <button
     className="btn ghost"
     onClick={() =>
       document.getElementById("enquiry")?.scrollIntoView({ behavior: "auto" })
     }
   >
-    Ask a question
+    {s.enquiry?.mode==="external"?s.enquiry.button||"Contact us":"Ask a question"}
   </button>
 );
 const Sec = ({ title, when = true, className, children }) =>
@@ -130,14 +130,14 @@ function Heading({ s, editorial = false, explore }) {
   return (
     <div className="copy">
       <div className="brand">
-        <Logo key={s.id} s={s} />
+        <Logo key={s.id+":"+s.logo} s={s} />
         <div>
           {!explore && <strong>{s.name}</strong>}
           <small>{s.category}</small>
         </div>
       </div>
       <h1 className={s.inlineHeadline && !explore ? "inlineHeadline" : undefined}>
-        {explore ? s.name : <>{words.join(" ")} <em>{end}</em></>}
+        {explore ? s.explorerHeadline||s.name : <>{words.join(" ")} <em>{end}</em></>}
       </h1>
       <div className="summary">
         <p>{editorial ? s.tagline || s.overview : s.overview || s.tagline}</p>
@@ -146,7 +146,7 @@ function Heading({ s, editorial = false, explore }) {
         )}</div>}
         <div className="actions">
           <Visit s={s} />
-          <Ask />
+          <Ask s={s} />
         </div>
       </div>
     </div>
@@ -273,8 +273,8 @@ function Editorial({ s, open, a, set, choose }) {
           tabIndex={0}
           aria-label="Feature stories"
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") move(1);
-            if (e.key === "ArrowLeft") move(-1);
+            if (e.key === "ArrowRight") {e.preventDefault();move(1); }
+            if (e.key === "ArrowLeft") {e.preventDefault();move(-1); }
           }}
           onTouchStart={(e) => (x.current = e.touches[0])}
           onTouchEnd={(e) => {
