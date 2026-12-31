@@ -1,75 +1,66 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
 import { themes, defaults, withTheme } from '../themes/presets'
 import { names, palette } from '../information/settings'
 import { presets } from '../components/Devices'
-import '../components/Devices.css'
-import { api, upload, mediaUrl } from '../lib/api'
+import { guides } from '../details/content'
+import PresetGallery, { details } from './PresetGallery'
+import { mediaUrl } from '../services/api'
+import { saveWebsiteDraft, publishWebsite, unpublishWebsite } from '../services/websiteService'
+import { saveWelcomeDraft, publishWelcome } from '../services/settingsService'
+import { uploadImage } from '../services/uploadService'
 import Upload from './Upload'
 import { toSlide, welcomeSlide } from '@arc/shared/site'
 import { captures } from '../components/captures'
 import PreviewStage from './PreviewStage'
-import EditorPanels, { thumb, about } from './EditorPanels'
+import EditorToolbar from './EditorToolbar'
+import EditorPanels from './EditorPanels'
+import './forms.css'
+import './Editor.css'
 
 // Website and welcome editor. It holds edit history, uploads and save actions,
-// while PreviewStage draws the live iframe and EditorPanels draws the form tabs.
+// while EditorToolbar, PreviewStage and EditorPanels draw the top bar, live iframe and forms.
 export default function Editor({ site, others, back, branding, welcome }) {
   // Files waiting for the next save, and where each one landed once uploaded.
   const isWelcome = site.slug === 'welcome'
   const files = useRef(new Map()), stored = useRef(new Map())
   const normalize = c => isWelcome ? { ...c } : {
     details: '', detailsUrl: '', autoScroll: true, defaultFocus: 'auto', allowExpand: true,
-    heroFeatures: true, heroStats: true, sharing: true, ...c
+    heroFeatures: true, heroStats: true, sharing: true, detailLayout: '', ...c
   }
   const [h, setH] = useState(() => ({ past: [], now: normalize(site.draft), future: [] }))
   useEffect(() => () => { for (const url of files.current.keys()) URL.revokeObjectURL(url) }, [])
   const [record, setRecord] = useState(site), [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState(() => JSON.stringify(h.now))
-  const [candidate, setCandidate] = useState(null)
-  const [showNew, setShowNew] = useState(true)
-  const [tab, setTab] = useState('General')
-  const [view, setView] = useState('Desktop')
-  const [mode, setMode] = useState('')
-  const [run, setRun] = useState(0)
-  const [modal, setModal] = useState(''), [bare, setBare] = useState(false)
-  const [paused, setPaused] = useState(false), [reset, setReset] = useState(0), [scrolled, setScrolled] = useState(false)
-  const [note, setNote] = useState('')
-  const [width, setWidth] = useState(1000)
-  const frame = useRef(), box = useRef(), last = useRef({})
+  // Which category is open, and which section inside Design and Content.
+  const [at, setAt] = useState({ group: 'Design', Design: 'Background', Content: isWelcome ? 'Welcome' : 'Website' })
+  const [bare, setBare] = useState(false)
+  const [paused, setPaused] = useState(false), [reset, setReset] = useState(0)
+  const [note, setNote] = useState(''), [failed, setFailed] = useState(false)
+  const frame = useRef(), last = useRef({})
   const now = h.now
 
   const resolve = c => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, stored.current.get(v) || v]))
   const dirty = JSON.stringify(resolve(now)) !== saved
-  const shown = candidate && showNew ? { ...now, ...candidate } : now
-  const latest = useRef(shown)
+  const showBare = bare && at.group === 'Design' && at.Design === 'Background'
+  const showDetails = at.group === 'Design' && at.Design === 'Detail Page'
+  const latest = useRef()
   const slide = config => isWelcome
     ? welcomeSlide(config, branding)
     : toSlide({ slug: site.slug, order: record.order, config })
   latest.current = {
-    ...slide(shown), paused, reset, bare: !!modal && bare,
+    ...slide(now), paused, reset, bare: showBare, showDetails,
     others: others.map(w => toSlide({ ...w, config: w.published })),
     welcome: welcomeSlide(welcome, branding)
   }
   const send = () => frame.current?.contentWindow.postMessage(latest.current, location.origin)
-  useEffect(send, [shown, paused, reset, bare, modal])
+  useEffect(send, [now, paused, reset, showBare, showDetails])
 
   useEffect(() => {
-    const scroll = () => setScrolled(scrollY > 260)
-    const esc = e => {
-      if (e.key === 'Escape') { setModal(''); setCandidate(null); setMode('') }
+    const ready = e => {
+      if (e.origin === location.origin && e.source === frame.current?.contentWindow && e.data === 'preview-ready') send()
     }
-    addEventListener('scroll', scroll, { passive: true })
-    addEventListener('keydown', esc)
-    scroll()
-    return () => { removeEventListener('scroll', scroll); removeEventListener('keydown', esc) }
-  }, [])
-
-  useEffect(() => {
-    const ready = e => { if (e.origin === location.origin && e.data === 'preview-ready') send() }
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width))
     addEventListener('message', ready)
-    ro.observe(box.current)
-    return () => { removeEventListener('message', ready); ro.disconnect() }
+    return () => removeEventListener('message', ready)
   }, [])
 
   useEffect(() => {
@@ -79,43 +70,53 @@ export default function Editor({ site, others, back, branding, welcome }) {
     return () => removeEventListener('beforeunload', warn)
   }, [dirty])
 
-  // Edits to one field within 800 ms count as a single undo step.
-  function change(patch) {
+  // Typing in one field within 800 ms counts as a single undo step. Preset clicks pass merge = false.
+  function change(patch, mergeable = true) {
     if (busy) return
     const k = Object.keys(patch).join(), t = Date.now()
-    const merge = last.current.k === k && t - last.current.t < 800
-    last.current = { k, t }
-    setNote('')
+    const merge = mergeable && last.current.k === k && t - last.current.t < 800
+    last.current = mergeable ? { k, t } : {}
+    clearNote()
     setH(h => ({ past: merge ? h.past : [...h.past, h.now], now: { ...h.now, ...patch }, future: [] }))
   }
+  function clearNote() { setNote(''); setFailed(false) }
   function undo() {
     last.current = {}
+    clearNote()
     setH(h => h.past.length ? { past: h.past.slice(0, -1), now: h.past.at(-1), future: [h.now, ...h.future] } : h)
   }
   function redo() {
     last.current = {}
+    clearNote()
     setH(h => h.future.length ? { past: [...h.past, h.now], now: h.future[0], future: h.future.slice(1) } : h)
   }
 
   async function save(action) {
     setBusy(true)
+    setFailed(false)
     setNote('Saving…')
     try {
       if (action !== 'unpublish') {
         for (const k of isWelcome ? ['logo', 'favicon'] : ['desktop', 'mobile', 'logo', 'favicon']) {
           const url = now[k]
           if (url?.startsWith('blob:') && !stored.current.has(url)) {
-            stored.current.set(url, await upload(files.current.get(url), p => setNote('Uploading ' + k + ': ' + p + '%')))
+            stored.current.set(url, await uploadImage(files.current.get(url), p => setNote('Uploading ' + k + ': ' + p + '%')))
           }
         }
       }
       const config = resolve(now)
-      const next = await api((isWelcome ? 'admin/welcome' : 'admin/websites/' + site.slug) + '/' + action, { revision: record.revision, config })
+      const payload = { revision: record.revision, config }
+      const next = await (isWelcome
+        ? { draft: saveWelcomeDraft, publish: publishWelcome }[action](payload)
+        : { draft: saveWebsiteDraft, publish: publishWebsite, unpublish: unpublishWebsite }[action](site.slug, payload))
       setRecord(next)
       if (action !== 'unpublish') setSaved(JSON.stringify(config))
       setNote({ draft: 'Draft saved', publish: 'Published', unpublish: 'Unpublished' }[action] + ' at ' + new Date().toLocaleTimeString())
     } catch (e) {
-      setNote(e.status === 401 ? 'Your session ended. Sign in again in another tab, then retry.' : e.message)
+      setFailed(true)
+      setNote(e.status === 401 ? 'Your session ended. Sign in again in another tab, then retry.'
+        : e.status === 409 ? 'Save conflict: ' + e.message + ' Your edits are still on screen. Copy them first, because reloading discards them.'
+        : 'Save failed: ' + e.message + ' Your edits are still on screen.')
     }
     setBusy(false)
   }
@@ -131,40 +132,17 @@ export default function Editor({ site, others, back, branding, welcome }) {
   const lists = {
     background: Object.fromEntries(Object.entries(themes).map(([id, t]) => [id, t.name])),
     device: presets,
-    info: names
+    info: names,
+    detailLayout: details
   }
-  const look = (k, id) => { setCandidate({ [k]: id }); setShowNew(true) }
-  const open = (k, id) => { look(k, id); setModal(k); setBare(k === 'background') }
-  const close = () => { setCandidate(null); setModal('') }
-  const apply = () => { change(candidate); close() }
-  const step = n => {
-    const ids = Object.keys(lists[modal])
-    look(modal, ids[(ids.indexOf(candidate[modal]) + n + ids.length) % ids.length])
-  }
+  const choose = (k, id) => now[k] !== id && change({ [k]: id }, false)
 
-  const gallery = k => <div className="gallery">
-    {Object.entries(lists[k]).map(([id, name]) => <article key={id} className={now[k] === id ? 'selected' : ''}>
-      {k === 'device'
-        ? <div className="shot" style={{ '--accent': defaults[now.background].accent, background: defaults[now.background].base }}>
-          <div className={'devices tiny focus-both ' + id}>
-            <div className="pair">
-              {['desktop', 'mobile'].map(v => <div key={v} className={'frame ' + v}>
-                <div className="screen">{now[v] && <img src={shot(v)} alt="" />}</div>
-              </div>)}
-            </div>
-          </div>
-        </div>
-        : <img className={'shot ' + k} src={thumb(id)} alt={name + ' example'} />}
-      <b>{name}</b>
-      <small>{id}{now[k] === id && ', selected'}</small>
-      {k === 'device' && <small>{about[id]}</small>}
-      {k === 'background' && <span className="dots">{['base', 'shade', 'accent'].map(c => <i key={c} style={{ background: defaults[id][c] }} />)}</span>}
-      <div className="actions">
-        <button aria-label={'Preview ' + name} onClick={() => open(k, id)}>Preview</button>
-        <button aria-label={'Apply ' + name} onClick={() => { change({ [k]: id }); setCandidate(null) }}>Apply</button>
-      </div>
-    </article>)}
-  </div>
+  const hasDetails = Object.hasOwn(guides, site.slug)
+  const gallery = k => <PresetGallery
+    kind={k} items={lists[k]} busy={busy} now={now} shot={shot} choose={choose}
+    selected={k === 'detailLayout' ? now.detailLayout || (hasDetails ? Object.keys(details)[guides[site.slug].layout] : '') : now[k]}
+    locked={k === 'detailLayout' && !hasDetails}
+  />
 
   const base = palette(withTheme(slide(now), now.background))
   const colour = (label, k) => {
@@ -178,36 +156,39 @@ export default function Editor({ site, others, back, branding, welcome }) {
     </label>
   }
 
-  return <>
-    <header className="actionbar">
-      <div>
-        <button className="back" disabled={busy} onClick={() => (!dirty || confirm('Leave without saving your changes?')) && back()}>
-          <ArrowLeft size={14} />Back
-        </button>
-        <h1>{isWelcome ? 'Welcome Page' : now.title}</h1>
-      </div>
-      <span role="status">{(record.visible ? 'Published' : 'Unpublished') + '. ' + (note || (dirty ? 'Unsaved changes' : ''))}</span>
-      <button onClick={undo} disabled={busy || !h.past.length}>Undo</button>
-      <button onClick={redo} disabled={busy || !h.future.length}>Redo</button>
-      <button onClick={() => setMode('full')}>Preview</button>
-      <button disabled={busy || !record.published} onClick={() => change(normalize(record.published))}>Restore published</button>
-      {!isWelcome && record.visible && <button disabled={busy} onClick={() => confirm('Hide this website from visitors?') && save('unpublish')}>Unpublish</button>}
-      <button disabled={busy} onClick={() => save('draft')}>Save draft</button>
-      <button className="main" disabled={busy} onClick={() => save('publish')}>Publish</button>
-    </header>
+  // Current choices, shown under the Design section buttons.
+  const current = {
+    Background: lists.background[now.background],
+    Devices: lists.device[now.device],
+    Information: lists.info[now.info],
+    'Detail Page': hasDetails ? details[now.detailLayout || Object.keys(details)[guides[site.slug].layout]] : 'Not available',
+    Colours: now.match ? 'Match theme' : 'Custom'
+  }
+  const status = busy || failed ? note : dirty ? 'Unsaved changes' : note || 'No unsaved changes'
 
-    <PreviewStage
-      frame={frame} box={box} width={width} view={view} setView={setView}
-      mode={mode} setMode={setMode} scrolled={scrolled}
-      modal={modal} candidate={candidate} lists={lists} bare={bare} setBare={setBare}
-      showNew={showNew} setShowNew={setShowNew}
-      paused={paused} setPaused={setPaused} run={run} setRun={setRun} reset={reset} setReset={setReset}
-      step={step} apply={apply} close={close}
+  return <div className="editor">
+    <EditorToolbar
+      title={isWelcome ? 'Welcome Page' : now.title} live={record.visible}
+      status={status} failed={failed} busy={busy}
+      canUndo={!!h.past.length} canRedo={!!h.future.length}
+      canRestore={!!record.published} canUnpublish={!isWelcome && record.visible}
+      back={() => (!dirty || confirm('Leave without saving your changes?')) && back()}
+      undo={undo} redo={redo}
+      restore={() => change(normalize(record.published), false)}
+      unpublish={() => confirm('Hide this website from visitors?') && save('unpublish')}
+      saveDraft={() => save('draft')} publish={() => save('publish')}
     />
 
-    <EditorPanels
-      tab={tab} setTab={setTab} isWelcome={isWelcome} now={now} change={change}
-      field={field} image={image} colour={colour} gallery={gallery}
-    />
-  </>
+    <div className={at.group === 'Design' && at.Design !== 'Colours' ? 'workspace picking' : 'workspace'}>
+      <PreviewStage frame={frame} paused={paused} setPaused={setPaused} resetPosition={() => setReset(reset + 1)}>
+        {at.group === 'Design' && at.Design === 'Background' &&
+          <button aria-pressed={bare} onClick={() => setBare(!bare)}>Background only</button>}
+      </PreviewStage>
+
+      <EditorPanels
+        at={at} setAt={setAt} isWelcome={isWelcome} current={current} now={now} change={change}
+        field={field} image={image} colour={colour} gallery={gallery}
+      />
+    </div>
+  </div>
 }
