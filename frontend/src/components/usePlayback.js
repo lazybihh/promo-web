@@ -4,10 +4,10 @@ const extent=p=>p.clientHeight?Math.max(0,p.scrollHeight-p.clientHeight):0
 const clamp=x=>Math.min(1,Math.max(0,x))
 const progress=p=>clamp(p.scrollTop/(extent(p)||1))
 
-export default function usePlayback(ref,active,sync,variant,paused){
+export default function usePlayback(ref,active,sync,variant,paused,speed="normal",reset=0){
  useLayoutEffect(()=>{
   if(active)ref.current.querySelectorAll('.screen').forEach(p=>p.scrollTop=0)
- },[active,variant,ref])
+ },[active,variant,reset,ref])
 
  useEffect(()=>{
   if(!active)return
@@ -62,13 +62,18 @@ export default function usePlayback(ref,active,sync,variant,paused){
      t.value=1-u*u*(3-2*u)
      if(u===1){t.returning=0;t.delay=5000}
     }else{
-     t.value=clamp(t.value+dt*.016/length)
+     t.value=clamp(t.value+dt*({slow:.010,normal:.016,fast:.026}[speed]||.016)/length)
      if(t.value===1){t.delay=2200;t.returning=1}
     }
     for(const p of t.group)p.scrollTop=extent(p)*t.value
    }
   }
-  if(!paused)frame=requestAnimationFrame(tick)
-  return ()=>{cancelAnimationFrame(frame);clean.forEach(fn=>fn())}
- },[active,sync,variant,paused,ref])
+  function schedule(){
+   cancelAnimationFrame(frame);last=performance.now()
+   if(!paused&&!document.hidden)frame=requestAnimationFrame(tick)
+  }
+  schedule()
+  document.addEventListener('visibilitychange',schedule)
+  return ()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',schedule);clean.forEach(fn=>fn())}
+ },[active,sync,variant,paused,speed,reset,ref])
 }
