@@ -1,4 +1,3 @@
-import { mkdir } from 'node:fs/promises'
 import mongoose from 'mongoose'
 
 // Errors can repeat the connection string, so credentials are removed before printing.
@@ -13,16 +12,16 @@ try {
   const { env } = await import('./config/env.js')
   const { createApp } = await import('./app.js')
   const { Website } = await import('./models/index.js')
-  const { media, thumbs } = await import('./lib/paths.js')
+  const { prepareUploads } = await import('./lib/paths.js')
   const { seed } = await import('./services/seed.service.js')
   const { capture } = await import('./services/thumbnail.service.js')
   const app = createApp()
   step = 'MongoDB connection'
   await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
   console.log('MongoDB connected')
-  step = 'data setup'
-  await mkdir(media, { recursive: true })
-  await mkdir(thumbs, { recursive: true })
+  step = 'uploads setup'
+  const storage = await prepareUploads()
+  console.log('Uploads ready: '+storage.uploads)
   await seed()
   step = 'listen'
   // Express 5 passes listen errors (such as a busy port) to this callback.
