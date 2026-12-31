@@ -89,10 +89,10 @@ try{
  await page.getByLabel('Value',{exact:true}).fill('5')
  await page.getByLabel('Label',{exact:true}).fill('Services')
  await frame.locator('.i-block').getByText('Services',{exact:true}).waitFor({state:'attached'})
- // The established responsive information layout can move overflowing statistics into Details.
+ // View Details now opens the actual selected detail layout in the editor preview.
  await frame.getByRole('button',{name:'View Details',exact:true}).click()
- await frame.locator('dialog[open]').getByText('Services',{exact:true}).waitFor()
- await frame.getByRole('button',{name:'Close details'}).click()
+ await frame.locator('dialog.arcPromo[open] h1').waitFor()
+ await frame.locator('dialog.arcPromo header.top button').click()
  await click('Behaviour')
  await page.getByLabel('Initial device view').selectOption('mobile')
  await frame.locator('.devices.focus-mobile').waitFor()
