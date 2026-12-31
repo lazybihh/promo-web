@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env index.js",
-    "dev": "node --watch --env-file=.env index.js",
+    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.js",
     "cleanup": "node --env-file=.env scripts/cleanup.js",
     "capture": "node --env-file=.env scripts/capture.mjs",
     "genzes": "node --env-file=.env scripts/genzes-theme.mjs"
