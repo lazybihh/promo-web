@@ -4,13 +4,14 @@ import { readdir, stat, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { Asset, Website, WelcomePage, SiteSettings } from '../models/index.js'
 import { referenced, validName } from '../lib/media-refs.js'
+import { media } from '../lib/paths.js'
 
 if (!process.env.MONGODB_URI) throw new Error('Set MONGODB_URI in backend/.env')
 await mongoose.connect(process.env.MONGODB_URI)
 try {
   const [sites, welcome, settings] = await Promise.all([Website.find().lean(), WelcomePage.find().lean(), SiteSettings.find().lean()])
   const used = referenced([...sites, ...welcome].flatMap(w => [w.draft, w.published]).concat(settings.map(s => s.config)))
-  const dir = resolve(process.env.DATA_DIR || 'data', 'media'), cutoff = Date.now() - 7 * 86400000
+  const dir = media, cutoff = Date.now() - 7 * 86400000
   const files = await readdir(dir).catch(e => e.code === 'ENOENT' ? [] : Promise.reject(e))
   const assets = await Asset.find().lean()
   const known = new Map(assets.map(a => [a._id, a]))
