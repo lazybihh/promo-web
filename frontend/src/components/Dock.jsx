@@ -1,6 +1,6 @@
 import {useRef,useLayoutEffect} from 'react'
 import {captures} from './captures'
-import {mediaUrl} from '../lib/api'
+import {mediaUrl} from '../services/api'
 import './Dock.css'
 
 // Square source windows in the shipped desktop captures.
