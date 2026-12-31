@@ -1,0 +1,9 @@
+.bgpanel{grid-column:1/-1;display:grid;gap:10px;min-width:0}
+.bgpanel .bgmodes{display:flex;flex-wrap:wrap;gap:6px}
+.admin .bgpanel .bgmodes button{flex:1;min-height:34px;padding:0 8px}
+.admin .bgpanel .bgmodes button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line)}
+.bgpanel fieldset{min-width:0;display:grid;gap:8px}
+.bgpanel fieldset :is(img,video){width:100%;max-height:150px;object-fit:contain}
+.bgpanel input[type=file]{max-width:100%}
+.admin .bgpanel .bgmodes button{min-width:0;font-size:12px;white-space:normal;padding:6px 8px}
+.admin .bgpanel .bg-preview-only{min-height:34px;font-size:12px}
