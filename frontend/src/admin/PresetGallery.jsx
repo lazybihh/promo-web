@@ -2,14 +2,14 @@ import { defaults } from '../themes/presets'
 import '../components/Devices.css'
 import './PresetGallery.css'
 
-// One horizontal row of presets. Clicking a thumbnail applies it to the draft.
+// Responsive preset grid. Clicking a thumbnail updates the draft immediately.
 const thumbs = import.meta.glob('./thumbs/*.{jpg,png}', { eager: true, import: 'default' })
 const thumb = id => thumbs['./thumbs/' + id + (id[0] === 'I' ? '.png' : '.jpg')]
 export const details = { showcase: 'Showcase', explorer: 'Explorer', editorial: 'Editorial' }
 
 export default function PresetGallery({ kind, items, selected, locked, busy, now, shot, choose }) {
   return <div className="presets">
-    {locked && <p>This website has no full detail page yet. Detail content arrives in Phase 05.</p>}
+    {locked && <p>A detail layout is not available for this page.</p>}
     {Object.entries(items).map(([id, name]) => <button key={id} type="button" disabled={busy || locked}
       aria-pressed={selected === id} onClick={() => choose(kind, id)}>
       {kind === 'device'
