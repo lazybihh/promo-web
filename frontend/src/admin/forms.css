@@ -1,0 +1,16 @@
+/* Form and action bar pieces shared by Settings, Editor and EditorPanels. */
+.actionbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:3;padding:14px 0;background:var(--bg)}
+.actionbar>div{display:flex;align-items:center;gap:12px;margin-right:auto}
+.admin .actionbar h1{font-size:26px}
+.actionbar span{color:var(--muted);font-size:13px}
+.editpanel{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px;align-items:start}
+.panel label{display:grid;gap:7px;font-weight:600;font-size:14px}
+.panel input,.panel textarea,.panel select{width:100%;min-width:0;padding:10px;scroll-margin-top:420px}
+.panel textarea{min-height:90px}
+.panel fieldset{display:grid;gap:10px;border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel label.check{display:flex;grid-column:1/-1}
+.panel .check input{width:auto;accent-color:var(--accent)}
+.editor-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+.editor-section h2{margin-bottom:12px}
+@media(max-width:690px){.actionbar{position:static}.panel{grid-template-columns:1fr}}
