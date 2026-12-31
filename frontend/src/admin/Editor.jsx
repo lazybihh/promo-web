@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { themes, defaults, withTheme } from '../themes/presets'
 import { names, palette } from '../information/settings'
 import { presets } from '../components/Devices'
-import { guides } from '../details/content'
+import { detailLayoutFor } from '../details/detailConfig'
+import { detailMediaRefs, mapDetailMedia } from '../../../shared/detailMedia.js'
+import BackgroundPanel from './BackgroundPanel'
 import PresetGallery, { details } from './PresetGallery'
 import { mediaUrl } from '../services/api'
 import { saveWebsiteDraft, publishWebsite, unpublishWebsite } from '../services/websiteService'
@@ -19,45 +21,57 @@ import './Editor.css'
 
 // Website and welcome editor. It holds edit history, uploads and save actions,
 // while EditorToolbar, PreviewStage and EditorPanels draw the top bar, live iframe and forms.
-export default function Editor({ site, others, back, branding, welcome }) {
+export default function Editor({ site, others, back, branding, welcome, guardRef }) {
   // Files waiting for the next save, and where each one landed once uploaded.
   const isWelcome = site.slug === 'welcome'
   const files = useRef(new Map()), stored = useRef(new Map())
-  const normalize = c => isWelcome ? { ...c } : {
-    details: '', detailsUrl: '', autoScroll: true, defaultFocus: 'auto', allowExpand: true,
-    heroFeatures: true, heroStats: true, sharing: true, detailLayout: '', ...c
+  const backdrop = { bgMode: 'preset', bgImage: '', bgImageMobile: '', bgVideo: '', bgVideoMobile: '', bgPoster: '', bgFit: 'cover', bgPosition: 'center', bgOverlay: '#000000', bgOpacity: 40 }
+  const normalize = c => isWelcome ? { ...backdrop, ...c } : {
+    ...backdrop,
+    details: '', detailsUrl: '', autoScroll: true, syncScroll: true, defaultFocus: 'auto', scrollSpeed: 'normal', backgroundMotion: 'animated', allowExpand: true,
+    heroFeatures: true, heroStats: true, sharing: true, detailLayout: '', featureIconStyle: 'outline', detailContent: null, ...c
   }
   const [h, setH] = useState(() => ({ past: [], now: normalize(site.draft), future: [] }))
   useEffect(() => () => { for (const url of files.current.keys()) URL.revokeObjectURL(url) }, [])
   const [record, setRecord] = useState(site), [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState(() => JSON.stringify(h.now))
   // Which category is open, and which section inside Design and Content.
-  const [at, setAt] = useState({ group: 'Design', Design: 'Background', Content: isWelcome ? 'Welcome' : 'Website' })
+  const [at, setAt] = useState({ group: 'Design', Design: 'Background', Content: isWelcome ? 'Welcome' : 'Website', 'Detail Page':'Intro' })
   const [bare, setBare] = useState(false)
   const [paused, setPaused] = useState(false), [reset, setReset] = useState(0)
   const [note, setNote] = useState(''), [failed, setFailed] = useState(false)
   const frame = useRef(), last = useRef({})
   const now = h.now
 
-  const resolve = c => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, stored.current.get(v) || v]))
+  const asset = v => stored.current.get(v) || v
+  const resolve = c => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, k==='detailContent'?mapDetailMedia(v,asset):asset(v)]))
   const dirty = JSON.stringify(resolve(now)) !== saved
+  useEffect(()=>{
+    if(!guardRef)return
+    guardRef.current=()=>!busy&&(!dirty||confirm('Leave without saving your changes?'))
+    return ()=>{guardRef.current=null}
+  },[guardRef,dirty,busy])
   const showBare = bare && at.group === 'Design' && at.Design === 'Background'
-  const showDetails = at.group === 'Design' && at.Design === 'Detail Page'
+  const showDetails = at.group === 'Detail Page' || (at.group === 'Design' && at.Design === 'Detail Page')
+  const detailSection = at.group==='Detail Page'?at['Detail Page']:'Layout'
   const latest = useRef()
   const slide = config => isWelcome
     ? welcomeSlide(config, branding)
     : toSlide({ slug: site.slug, order: record.order, config })
   latest.current = {
-    ...slide(now), paused, reset, bare: showBare, showDetails,
+    ...slide(now), paused, reset, bare: showBare, showDetails, detailSection,
     others: others.map(w => toSlide({ ...w, config: w.published })),
     welcome: welcomeSlide(welcome, branding)
   }
   const send = () => frame.current?.contentWindow.postMessage(latest.current, location.origin)
-  useEffect(send, [now, paused, reset, showBare, showDetails])
+  useEffect(send, [now, paused, reset, showBare, showDetails, detailSection])
 
   useEffect(() => {
     const ready = e => {
-      if (e.origin === location.origin && e.source === frame.current?.contentWindow && e.data === 'preview-ready') send()
+      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return
+      if(e.data==='preview-ready')send()
+      if(e.data==='preview-home')setAt(a=>({...a,group:'Content'}))
+      if(e.data==='preview-details'&&!isWelcome)setAt(a=>({...a,group:'Detail Page','Detail Page':'Intro'}))
     }
     addEventListener('message', ready)
     return () => removeEventListener('message', ready)
@@ -73,7 +87,7 @@ export default function Editor({ site, others, back, branding, welcome }) {
   // Typing in one field within 800 ms counts as a single undo step. Preset clicks pass merge = false.
   function change(patch, mergeable = true) {
     if (busy) return
-    const k = Object.keys(patch).join(), t = Date.now()
+    const k = typeof mergeable==='string'?mergeable:Object.keys(patch).join(), t = Date.now()
     const merge = mergeable && last.current.k === k && t - last.current.t < 800
     last.current = mergeable ? { k, t } : {}
     clearNote()
@@ -97,11 +111,14 @@ export default function Editor({ site, others, back, branding, welcome }) {
     setNote('Saving…')
     try {
       if (action !== 'unpublish') {
-        for (const k of isWelcome ? ['logo', 'favicon'] : ['desktop', 'mobile', 'logo', 'favicon']) {
+        for (const k of [...(isWelcome ? [] : ['desktop', 'mobile']), 'logo', 'favicon', 'bgImage', 'bgImageMobile', 'bgVideo', 'bgVideoMobile', 'bgPoster']) {
           const url = now[k]
           if (url?.startsWith('blob:') && !stored.current.has(url)) {
             stored.current.set(url, await uploadImage(files.current.get(url), p => setNote('Uploading ' + k + ': ' + p + '%')))
           }
+        }
+        for(const url of detailMediaRefs(now)){
+          if(url.startsWith('blob:')&&!stored.current.has(url))stored.current.set(url,await uploadImage(files.current.get(url),p=>setNote('Uploading detail image: '+p+'%')))
         }
       }
       const config = resolve(now)
@@ -121,7 +138,7 @@ export default function Editor({ site, others, back, branding, welcome }) {
     setBusy(false)
   }
 
-  const image = k => <Upload key={k} kind={k} value={now[k]} set={(url, file) => {
+  const image = k => <Upload key={k} kind={k} value={now[k]} disabled={busy} set={(url, file) => {
     if (file) files.current.set(url, file)
     change({ [k]: url })
   }} />
@@ -137,31 +154,21 @@ export default function Editor({ site, others, back, branding, welcome }) {
   }
   const choose = (k, id) => now[k] !== id && change({ [k]: id }, false)
 
-  const hasDetails = Object.hasOwn(guides, site.slug)
+  const hasDetails = !isWelcome
+  const selectedDetail=detailLayoutFor(slide(now))
   const gallery = k => <PresetGallery
     kind={k} items={lists[k]} busy={busy} now={now} shot={shot} choose={choose}
-    selected={k === 'detailLayout' ? now.detailLayout || (hasDetails ? Object.keys(details)[guides[site.slug].layout] : '') : now[k]}
+    selected={k === 'detailLayout' ? selectedDetail : now[k]}
     locked={k === 'detailLayout' && !hasDetails}
   />
 
   const base = palette(withTheme(slide(now), now.background))
-  const colour = (label, k) => {
-    const value = (!now.match && now.custom[k]) || base[k]
-    const set = v => change({ custom: { ...now.custom, [k]: v }, match: false })
-    return <label key={k}>{label}
-      <span className="colour">
-        <input type="color" value={value} onChange={e => set(e.target.value)} />
-        <input key={value} defaultValue={value} aria-label={label + ' HEX'} onChange={e => /^#[0-9a-f]{6}$/i.test(e.target.value) && set(e.target.value)} />
-      </span>
-    </label>
-  }
-
   // Current choices, shown under the Design section buttons.
   const current = {
     Background: lists.background[now.background],
     Devices: lists.device[now.device],
     Information: lists.info[now.info],
-    'Detail Page': hasDetails ? details[now.detailLayout || Object.keys(details)[guides[site.slug].layout]] : 'Not available',
+    'Detail Page': hasDetails ? details[selectedDetail] : 'Not available',
     Colours: now.match ? 'Match theme' : 'Custom'
   }
   const status = busy || failed ? note : dirty ? 'Unsaved changes' : note || 'No unsaved changes'
@@ -179,15 +186,13 @@ export default function Editor({ site, others, back, branding, welcome }) {
       saveDraft={() => save('draft')} publish={() => save('publish')}
     />
 
-    <div className={at.group === 'Design' && at.Design !== 'Colours' ? 'workspace picking' : 'workspace'}>
-      <PreviewStage frame={frame} paused={paused} setPaused={setPaused} resetPosition={() => setReset(reset + 1)}>
-        {at.group === 'Design' && at.Design === 'Background' &&
-          <button aria-pressed={bare} onClick={() => setBare(!bare)}>Background only</button>}
-      </PreviewStage>
+    <div className="workspace">
+      <PreviewStage frame={frame} paused={paused} setPaused={setPaused} resetPosition={() => setReset(reset + 1)}/>
 
       <EditorPanels
         at={at} setAt={setAt} isWelcome={isWelcome} current={current} now={now} change={change}
-        field={field} image={image} colour={colour} gallery={gallery}
+        field={field} image={image} base={base} busy={busy} site={slide(now)} addFile={(url,file)=>files.current.set(url,file)}
+        gallery={k => k !== 'background' ? gallery(k) : <BackgroundPanel now={now} change={change} bare={bare} setBare={setBare} addFile={(url, file) => files.current.set(url, file)}>{gallery(k)}</BackgroundPanel>}
       />
     </div>
   </div>
