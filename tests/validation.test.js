@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {clean,blank,cleanWelcome,welcomeDefaults,cleanSettings,settingsDefaults} from '../server/validate.js'
-import {referenced,mediaQuery,validName} from '../server/media-refs.js'
+import {clean,blank,cleanWelcome,welcomeDefaults,cleanSettings,settingsDefaults} from '../backend/lib/validate.js'
+import {referenced,mediaQuery,validName} from '../backend/lib/media-refs.js'
 const old={...blank,title:'Website',url:'https://example.com'}
 test('old site configs retain existing defaults',()=>{
  const base={...old};delete base.autoScroll;delete base.defaultFocus
