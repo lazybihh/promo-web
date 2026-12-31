@@ -4,25 +4,12 @@ import '@fontsource/dm-sans/latin-600.css'
 import '@fontsource/bodoni-moda/latin-500.css'
 import App from './App'
 
-const mode = import.meta.env.MODE
-const root = createRoot(document.getElementById('root'))
-
-// Lab tools exist only in development and the gallery/devices builds.
-const labHash = ['#devices', '#information', '#themes'].includes(location.hash)
-const labMode = __LAB__ && (mode === 'devices' || mode === 'gallery' || labHash)
-
-if (labMode) {
-  if (mode === 'devices' || ['#devices', '#information'].includes(location.hash)) {
-    import('./lab/DevicePicker').then(module => root.render(<module.default />))
-  } else {
-    import('./lab/Lab').then(module => root.render(<module.default />))
-  }
-} else {
-  root.render(<App />)
-}
+createRoot(document.getElementById('root')).render(<App />)
 
 // The cover is part of the initial document, never a slide or a route.
 const intro = document.getElementById('arc-intro')
+// Lab tools have no intro.
+const labMode = __LAB__ && (['devices', 'gallery'].includes(import.meta.env.MODE) || ['#devices', '#information', '#themes'].includes(location.hash))
 if (intro) {
   if (labMode || matchMedia('(prefers-reduced-motion: reduce)').matches) intro.remove()
   else {
