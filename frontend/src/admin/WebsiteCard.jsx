@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Copy,Eye,EyeOff,MoreHorizontal,Pencil,Trash2,Upload} from 'lucide-react'
+import {publicPath} from '../publicRoutes'
 import {thumbUrl} from '../services/websiteService'
 import './WebsiteCard.css'
 
@@ -38,6 +39,7 @@ function Menu({site,busy,actions}){
   {open&&<div className="menu-list">
    <button disabled={busy} onClick={pick(actions.duplicate)}><Copy size={16}/>Duplicate</button>
    <button disabled={busy||(site.visible&&!changes)} onClick={pick(actions.publish)}><Upload size={16}/>{site.visible&&changes?'Publish changes':'Publish'}</button>
+   {site.visible&&<><a href={publicPath(site.slug)} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}><Eye size={16}/>Open public showcase</a><a href={publicPath(site.slug,true)} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}><Eye size={16}/>Open public details</a></>}
    {site.visible&&<button disabled={busy} onClick={pick(actions.unpublish)}><EyeOff size={16}/>Unpublish</button>}
    <button className="danger" disabled={busy} onClick={pick(actions.remove)}><Trash2 size={16}/>Delete</button>
   </div>}
@@ -58,7 +60,7 @@ export default function WebsiteCard({site,busy,actions,edit,order,drag}){
    </ul>
    <div className="primary-actions">
     <button className="main" aria-label={'Edit '+name} onClick={()=>edit(site)}><Pencil size={16}/>Edit</button>
-    <a href={'/admin#draft='+site.slug} target="_blank" rel="noopener" aria-label={'Preview '+name}><Eye size={16}/>Preview</a>
+    <a href={'/admin#draft='+site.slug} target="_blank" rel="noopener" aria-label={'Preview '+name}><Eye size={16}/>Draft preview</a>
    </div>
    <div className="card-tools">
     {arrow(-1,'earlier',ArrowLeft,order.first)}
