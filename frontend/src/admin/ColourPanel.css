@@ -1,0 +1,8 @@
+.admin .colour-panel{grid-column:1/-1;display:grid;gap:14px;min-width:0}
+.colour-panel .colour-group{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.colour-panel .colour-group h2{font-size:15px;margin:0}
+.colour-panel .colour-field{display:grid;grid-template-columns:minmax(0,1fr) 38px 92px;gap:8px;align-items:center;font-size:12px;font-weight:600}
+.colour-panel .colour-field input[type=color]{height:34px;padding:3px;cursor:pointer}
+.colour-panel .colour-field input:not([type=color]){font-size:12px;padding:7px;font-family:monospace}
+.colour-panel .colour-field input[aria-invalid=true]{border-color:var(--warn)}
+@media(max-width:360px){.colour-panel .colour-field{grid-template-columns:minmax(0,1fr) 31px 75px;gap:5px}}
