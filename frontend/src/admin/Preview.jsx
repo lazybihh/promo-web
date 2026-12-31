@@ -3,8 +3,11 @@ import Background from '../themes/Background'
 import {welcome} from '@arc/shared/site'
 import {withTheme} from '../themes/presets'
 import {layouts} from '../layouts'
+import DetailsPage from '../details/DetailsPage'
+import {guides} from '../details/content'
 import Dock from '../components/Dock'
 import '../App.css'
+import './Preview.css'
 
 // Pause holds every animation frame in this iframe, so the public components need no changes.
 let paused=false,count=0,seen=0
@@ -34,6 +37,7 @@ export default function Preview(){
  const d=withTheme(s,s.background)
  const all=d.id==='welcome'?[d,...s.others.sort((a,b)=>a.order-b.order)]:[s.welcome||welcome,...[...s.others,d].sort((a,b)=>a.order-b.order)]
  const t=d.theme, Layout=layouts[d.layout]
+ if(s.showDetails&&Object.hasOwn(guides,d.id))return <DetailsPage id={d.id} sites={[d]} close={()=>{}}/>
  if(s.bare)return <main className="deck"><Background key={d.background} id={d.background} active/></main>
  return <main className="deck"><div className="track">
   <section className="slide" style={{'--bg':t.bg,'--ink':t.ink,'--accent':t.accent,'--on-accent':t.onAccent}}>
