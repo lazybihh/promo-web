@@ -1,0 +1,11 @@
+.admin .tabs{display:flex;gap:18px;padding:0 16px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.admin .tabs button{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:0;min-height:50px;background:none;color:var(--muted);white-space:nowrap}
+.admin .tabs button[aria-pressed=true]{border-color:var(--accent-line);color:var(--text)}
+.sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:14px 16px 0}
+.admin .sections button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-width:0;min-height:52px;padding:6px 12px;text-align:left}
+.admin .sections button[aria-pressed=true]{background:var(--accent-soft)}
+.sections small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;color:var(--muted)}
+.sections button[aria-pressed=true] small{color:#fff}
+.panel .hint{grid-column:1/-1}
+.colour{display:grid;grid-template-columns:56px 1fr;gap:8px}
+.panel input[type=color]{padding:2px;height:44px}
