@@ -19,13 +19,13 @@ const webglAttributes = { alpha: true, depth: true, stencil: false, antialias: t
 
 // Shared Three.js engine: renderer, lights, loop, resize, caching and cleanup.
 // Each theme supplies its own geometry in scenes/t01.js to t10.js.
-export default function Studio({ id, c, active, warm, showcase, device }) {
-  const host = useRef(), playing = useRef(active), refresh = useRef()
+export default function Studio({ id, c, active, warm, showcase, device, paused=false }) {
+  const host = useRef(), playing = useRef(active&&!paused), refresh = useRef()
   const keep = active || warm
   useEffect(() => {
-    playing.current = active
+    playing.current = active&&!paused
     refresh.current?.()
-  }, [active])
+  }, [active,paused])
   useEffect(() => {
     if (!keep) return
     const el = host.current
@@ -109,7 +109,7 @@ export default function Studio({ id, c, active, warm, showcase, device }) {
         if (last && now - last < 32) return
         const dt = last ? Math.min(.08, (now - last) / 1000) : 0
         last = now
-        if (!still.matches) t += dt * c.speed
+        if (!still.matches && playing.current) t += dt * c.speed
         x += (tx - x) * .085
         y += (ty - y) * .085
         root.rotation.set(y * .11 + .025 * sin(.35 * t), x * .16 + .078 * sin(t * .33), rot)
@@ -156,7 +156,7 @@ export default function Studio({ id, c, active, warm, showcase, device }) {
         update()
       }
       function move(e) {
-        if (still.matches || e.pointerType !== 'mouse') return
+        if (still.matches || !playing.current || e.pointerType !== 'mouse') return
         tx = e.clientX / innerWidth - .5
         ty = e.clientY / innerHeight - .5
       }
