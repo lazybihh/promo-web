@@ -19,6 +19,8 @@ export function clean(c){
   summary:text(c.summary,420,'Description'),details:text(c.details??'',1200,'Details'),detailsUrl:c.detailsUrl?link(c.detailsUrl,'Details URL'):'',
   background:pick(c.background,/^T(0[1-9]|10)$/,'theme'),device:pick(c.device,/^D0[1-5]$/,'device layout'),info:pick(c.info,/^I0[1-5]$/,'information layout'),composition:pick(c.composition,/^(left|right)$/,'position'),
   layout:pick(c.layout,/^(arch|layers|pedestal)$/,'page layout'),
+  // Optional: empty keeps the website's original detail layout.
+  detailLayout:pick(c.detailLayout??'',/^(showcase|explorer|editorial)?$/,'detail layout'),
   buttons:{visit:text(c.buttons?.visit,32,'Visit button'),details:text(c.buttons?.details,32,'Details button')},
   custom:colours(c),
   ...Object.fromEntries(['autoScroll','syncScroll','allowExpand','heroFeatures','heroStats','sharing'].map(k=>[k,c[k]!==false])),
