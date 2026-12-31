@@ -1,37 +1,28 @@
 {
-  "name": "arc",
+  "name": "arc-studio",
   "version": "1.0.0",
-  "description": "",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "build:standalone": "vite build --config vite.standalone.js",
-    "preview": "vite preview",
-    "capture": "node scripts/capture.mjs",
-    "gallery": "vite build --mode gallery --outDir gallery",
-    "devices": "vite build --mode devices --outDir devices",
-    "themes": "vite build --config vite.themes.js",
-    "build:site": "vite build && vite build --config vite.admin.js",
-    "start": "node --env-file=.env server/index.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
   "type": "module",
-  "dependencies": {
-    "@fontsource/bodoni-moda": "^6.0.0",
-    "@fontsource/dm-sans": "^6.0.0",
-    "bcryptjs": "^3.0.3",
-    "express": "^5.3.0",
-    "lucide-react": "^1.96.0",
-    "mongoose": "^9.13.7",
-    "multer": "^2.5.0",
-    "playwright": "^1.66.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "sharp": "^0.35.6",
-    "three": "^0.188.0",
-    "vite": "^8.4.6",
-    "vite-plugin-singlefile": "^2.3.4"
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @arc/frontend",
+    "dev:frontend": "npm run dev -w @arc/frontend",
+    "dev:backend": "npm run dev -w @arc/backend",
+    "build": "npm run build -w @arc/frontend",
+    "build:site": "npm run build -w @arc/frontend",
+    "build:standalone": "npm run build:standalone -w @arc/frontend",
+    "themes": "npm run themes -w @arc/frontend",
+    "gallery": "npm run gallery -w @arc/frontend",
+    "devices": "npm run devices -w @arc/frontend",
+    "preview": "npm run preview -w @arc/frontend",
+    "start": "npm run start -w @arc/backend",
+    "cleanup": "npm run cleanup -w @arc/backend",
+    "capture": "npm run capture -w @arc/backend",
+    "genzes": "npm run genzes -w @arc/backend",
+    "test": "node --test tests/*.test.js"
   }
 }
