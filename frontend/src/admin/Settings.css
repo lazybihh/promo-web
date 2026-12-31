@@ -1,0 +1,2 @@
+/* Layout and fields come from forms.css. These separate the branding and password forms. */
+.editpanel .panel>button.main{justify-self:start}
