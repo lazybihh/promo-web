@@ -5,7 +5,9 @@ import { useLayoutEffect, useCallback, useEffect, useRef, useState, useMemo } fr
 import {transition,useSceneCache} from './showMotion'
 import { slides as all } from '@arc/shared/projects'
 import { toSlide, welcomeSlide, branding as defaultBranding } from '@arc/shared/site'
-import { api, mediaUrl } from './lib/api'
+import { mediaUrl } from './services/api'
+import { getPublicSite } from './services/websiteService'
+import { getPublicBranding } from './services/settingsService'
 import {withTheme} from './themes/presets'
 import { layouts } from './layouts'
 import './App.css'
@@ -37,9 +39,9 @@ export default function App(props) {
  useEffect(() => {
   if (data) return
   let live = true
-  Promise.all([api('public/site'), api('public/branding')])
+  Promise.all([getPublicSite(), getPublicBranding()])
    .then(([sites, b]) => { if (live) setData({ sites, welcome: b.welcome, settings: b.settings || defaultBranding }) })
-   .catch(() => { if (live) setData({ sites: null, welcome: null, settings: defaultBranding }) })
+   .catch(error => { console.warn('Arc Studio: the API could not be reached, showing built-in content.', error); if (live) setData({ sites: null, welcome: null, settings: defaultBranding }) })
   return () => { live = false }
  }, [data])
  useEffect(() => { if (data) applyBranding(data.settings) }, [data])
