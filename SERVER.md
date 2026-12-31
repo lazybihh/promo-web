@@ -52,7 +52,7 @@ location / {
 }
 ```
 
-- Run the API separately with `npm start` from the project folder (or `node --env-file=.env index.js` from `backend/`). Set `NODE_ENV=production` and serve over HTTPS; cookies are `Secure` in production.
+- Run the API separately with `npm start` from the project folder (or `node --env-file=.env server.js` from `backend/`). Set `NODE_ENV=production` and serve over HTTPS; cookies are `Secure` in production.
 - Set `FRONTEND_URL=https://studio.example.com` and `CLIENT_ORIGINS=https://studio.example.com` in `backend/.env`. Add more origins separated by commas if needed.
 - Cookies are set by the API host. If the frontend and API are on the same site (for example `studio.example.com` and `api.example.com`), keep `COOKIE_SAMESITE=lax` (the default). If they are on different sites, use HTTPS and set `COOKIE_SAMESITE=none`.
 - Thumbnail capture opens `FRONTEND_URL/admin#preview` with Playwright, so the API server must be able to reach the frontend URL.
