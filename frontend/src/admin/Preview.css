@@ -1,0 +1,2 @@
+/* Intentionally empty: Preview.jsx only wraps the public renderer, whose styles
+   belong to the public components. Admin styling must not reach this document. */
