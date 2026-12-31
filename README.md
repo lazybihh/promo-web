@@ -1,80 +1,105 @@
 # Arc Studio V20
 
-A single-page, horizontal showcase for selected websites, with a no-sidebar admin editor backed by Express and MongoDB.
+A single-page, horizontal showcase for selected websites, with a no-sidebar admin editor. The project is split into separate packages in one npm workspace:
 
-V20 simplified the internal structure without changing the public design, admin design or stored data. See [docs/REFACTOR-REPORT.md](docs/REFACTOR-REPORT.md) and [docs/REFACTOR-PROGRESS.md](docs/REFACTOR-PROGRESS.md).
+- `frontend/` — React and Vite public site, admin and theme lab.
+- `backend/` — Express API, MongoDB models, uploads, auth and thumbnail capture. It does not serve HTML or static frontend files.
+- `shared/` — starter project data and site helpers used by both packages.
 
-## Run the complete project
+See [SERVER.md](SERVER.md) for installation, environment setup, production deployment and upgrades.
 
-Follow [SERVER.md](SERVER.md) for installation, MongoDB, environment setup, startup and upgrading V17/V18.
+## Run locally
 
-- Public page: `/`
-- Admin: `/admin`
+Requirements: Node.js 22.12 or later, MongoDB 7 or later (local or Atlas), and a persistent disk for uploads.
+
+```bash
+npm install
+npx playwright install chromium
+cp backend/.env.example backend/.env      # fill in real values
+cp frontend/.env.example frontend/.env    # set the API URL
+```
+
+Start the two packages in separate terminals:
+
+```bash
+npm run dev:backend   # API on http://localhost:4000
+npm run dev:frontend  # site on http://localhost:5173
+```
+
+- Public site: http://localhost:5173
+- Admin: http://localhost:5173/admin
+- API example: http://localhost:4000/api/public/site
+
+For a production build, run `npm run build` and serve `frontend/dist/` with a static host. See [SERVER.md](SERVER.md) for the `/admin` rewrite and API deployment.
 
 ## Environment
 
-Copy `.env.example` to `.env` and fill in real values. Never share `.env`.
+Real environment files are ignored by Git. Never share them.
+
+`backend/.env`:
 
 ```
 MONGODB_URI=mongodb://127.0.0.1:27017/arc
 SESSION_SECRET=<32 or more random characters>
 ADMIN_EMAIL=<your admin email>
 ADMIN_PASSWORD=<10 or more characters>
-PORT=3001
+PORT=4000
+FRONTEND_URL=http://localhost:5173
+CLIENT_ORIGINS=http://localhost:5173
 ```
 
-## Build and run
+`frontend/.env`:
+
+```
+VITE_API_URL=http://localhost:4000
+```
+
+`CLIENT_ORIGINS` is a comma-separated list of frontend origins allowed to call the API with cookies.
+
+## Build and scripts
 
 ```bash
-npm install
-npm run build:site      # public build (dist/) + admin build (dist-admin/)
-npm start               # Express server on PORT
+npm run build             # frontend public build and admin build in frontend/dist/
+npm run build:site        # same as npm run build
+npm start                 # API server from backend/
+npm run dev:frontend      # Vite development server (includes lab tools)
+npm run dev:backend       # API server with file watching
+npm run preview           # Vite preview of the frontend build
+npm run build:standalone  # single-file offline frontend build in frontend/dist-standalone/
+npm run themes            # lab theme review build
+npm run capture           # capture seed website screenshots (frontend/public/previews)
 ```
 
-Other build commands:
-
-```bash
-npm run dev             # Vite development server (includes lab tools)
-npm run preview         # Vite preview of the public build
-npm run build:standalone  # single-file offline build in dist-standalone/
-npm run themes          # lab theme-only build in themes-only/
-npm run capture         # capture seed website screenshots
-```
-
-In normal builds, screenshots and detail images are separate static files served from `dist/`. Hashed assets are cached for a long time. Unpublished media stays private.
+`npm run build` creates `frontend/dist/index.html`, `frontend/dist/admin.html` and their assets. Host the folder as static files and rewrite `/admin` to `/admin.html`.
 
 ## Project layout
 
-- `src/` — public page, admin, themes, information and detail pages
-- `src/themes/scenes/t01.js`–`t10.js` — one file per Three.js theme
-- `server/` — Express server (`index.js`, `auth.js`, `admin-routes.js`) and helpers
-- `public/previews/` — seed screenshots (paths are stored in the database; do not move)
-- `data/` — uploads and thumbnails at runtime (not in Git)
-- `docs/` — V20 structure, file guide, architecture, data flow and reports
-- `docs/audits/` — the two audits used for V20
+- `frontend/` — HTML shells, Vite configs, `public/` assets and `src/` (public page, admin, themes, information and detail pages)
+  - `frontend/src/themes/scenes/t01.js`–`t10.js` — one file per Three.js theme
+  - `frontend/public/previews/` — seed screenshots (paths are stored in the database; do not move)
+- `backend/` — API package (no nested `src` or `server` folder)
+  - `index.js`, `app.js` — startup and Express app
+  - `config/`, `lib/` — environment, validation, paths and media references
+  - `models/`, `services/` — Mongoose models and business logic
+  - `routes/`, `middleware/` — public/admin routes, CORS, auth, uploads and errors
+  - `scripts/` — cleanup and capture scripts
+  - `data/` — uploads and thumbnails at runtime (not in Git)
+- `shared/` — `@arc/shared/projects` and `@arc/shared/site`
+- `tests/` — validation tests and end-to-end browser script
+- `docs/` — design and refactor notes. Older docs describe the combined V20 layout; see `README.md` and `SERVER.md` for the current split layout.
 
 ## Tests
 
 ```bash
-node --test tests/*.test.js
+npm run test
 ```
 
-`tests/browser-v18.mjs` is an end-to-end script. It needs a fresh disposable database and test environment. Do not run it against real data.
+`tests/browser-v18.mjs` is an end-to-end script. It needs both servers running, a fresh disposable database and a test environment. Do not run it against real data.
 
-## More documentation
-
-- [docs/PROJECT-STRUCTURE.md](docs/PROJECT-STRUCTURE.md)
-- [docs/FILE-GUIDE.md](docs/FILE-GUIDE.md)
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- [docs/DATA-FLOW.md](docs/DATA-FLOW.md)
-- [docs/PERFORMANCE-REPORT.md](docs/PERFORMANCE-REPORT.md)
-- [docs/TEST-REPORT.md](docs/TEST-REPORT.md)
-- [docs/REFACTOR-REPORT.md](docs/REFACTOR-REPORT.md)
-- [docs/REFACTOR-PROGRESS.md](docs/REFACTOR-PROGRESS.md)
-- [SERVER.md](SERVER.md)
+```bash
+ADMIN_EMAIL=... ADMIN_PASSWORD=... PORT=4000 FRONTEND_URL=http://localhost:5173 node tests/browser-v18.mjs
+```
 
 ## Notes
 
 The three starting websites are GENZES, Webmok and Multiclout Jobs. Device screenshots are supplied static captures, not live embeds. Verify permission to use the screenshots and brand assets before distributing the showcase publicly.
-
-Earlier reports ([TEST_REPORT.md](TEST_REPORT.md), [V18_TEST_REPORT.md](V18_TEST_REPORT.md), [V17_TEST_REPORT.md](V17_TEST_REPORT.md)) and [LEGACY_DESIGN_NOTES.md](LEGACY_DESIGN_NOTES.md) are kept as history.
