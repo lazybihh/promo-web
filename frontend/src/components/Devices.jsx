@@ -10,7 +10,7 @@ export const presets = {
 }
 const kinds=['desktop','mobile']
 import {captures} from './captures'
-import {mediaUrl} from '../lib/api'
+import {mediaUrl} from '../services/api'
 
 function Cover({data}){
  return <div className={'cover '+data.id}>
