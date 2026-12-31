@@ -6,7 +6,7 @@ import Upload from './Upload'
 import './forms.css'
 import './Settings.css'
 
-export default function Settings({record,back,onSaved}){
+export default function Settings({record,back,onSaved,guardRef}){
  const [config,setConfig]=useState(record.config)
  const [revision,setRevision]=useState(record.revision)
  const [saved,setSaved]=useState(JSON.stringify(record.config))
@@ -14,13 +14,19 @@ export default function Settings({record,back,onSaved}){
  const [current,setCurrent]=useState(''),[password,setPassword]=useState(''),[confirmPassword,setConfirm]=useState(''),[passwordStatus,setPasswordStatus]=useState('')
  const files=useRef(new Map())
  const dirty=JSON.stringify(config)!==saved
+ const passwordDirty=!!(current||password||confirmPassword)
+ useEffect(()=>{
+  if(!guardRef)return
+  guardRef.current=()=>!busy&&(!(dirty||passwordDirty)||confirm('Leave without saving your settings?'))
+  return ()=>{guardRef.current=null}
+ },[guardRef,dirty,passwordDirty,busy])
  useEffect(()=>()=>{for(const url of files.current.keys())URL.revokeObjectURL(url)},[])
  useEffect(()=>{
-  if(!dirty)return
+  if(!dirty&&!passwordDirty)return
   const warn=e=>e.preventDefault()
   addEventListener('beforeunload',warn)
   return ()=>removeEventListener('beforeunload',warn)
- },[dirty])
+ },[dirty,passwordDirty])
  const patch=(k,v)=>{setConfig(c=>({...c,[k]:v}));setStatus('')}
  async function save(e){
   e.preventDefault();setBusy(true);setStatus('Saving…')
@@ -40,24 +46,24 @@ export default function Settings({record,back,onSaved}){
   catch(e){setPasswordStatus(e.message)}
   finally{setBusy(false)}
  }
- return <>
-  <header className="actionbar"><div><button className="back" aria-label="Back" disabled={busy} onClick={()=>{if(!dirty||confirm('Leave without saving your settings?'))back()}}>← Back</button><h1>Settings</h1></div><span role="status">{status||(dirty?'Unsaved changes':'')}</span></header>
+ return <div className="settings-page">
+  <header className="actionbar"><div><button className="back" aria-label="Back" disabled={busy} onClick={()=>{if(!(dirty||passwordDirty)||confirm('Leave without saving your settings?'))back()}}>← Back</button><h1>Settings</h1></div><span role="status">{status||(dirty?'Unsaved changes':'')}</span></header>
   <form className="editpanel" onSubmit={save}><div className="panel">
    <div className="editor-section"><h2>Site branding</h2><p>Shown on the public welcome page, unless its own logo is set.</p></div>
-   <label>Site name<input required maxLength={48} value={config.siteName} onChange={e=>patch('siteName',e.target.value)}/></label>
-   <div/>
-   {['logo','favicon'].map(k=><Upload kind={k} key={k} value={config[k]} set={(url,file)=>{if(file)files.current.set(url,file);patch(k,url)}}/>)}
+   <label className="wide-field">Site name<input disabled={busy} required maxLength={48} value={config.siteName} onChange={e=>patch('siteName',e.target.value)}/></label>
+   
+   {['logo','favicon'].map(k=><Upload kind={k} key={k} disabled={busy} value={config[k]} set={(url,file)=>{if(file)files.current.set(url,file);patch(k,url)}}/>)}
    <div className="editor-section"><h2>Page metadata</h2></div>
-   <label>Browser title<input maxLength={100} value={config.seoTitle} onChange={e=>patch('seoTitle',e.target.value)}/></label>
-   <label>Meta description<textarea maxLength={300} value={config.seoDescription} onChange={e=>patch('seoDescription',e.target.value)}/></label>
+   <label className="wide-field">Browser title<input disabled={busy} maxLength={100} value={config.seoTitle} onChange={e=>patch('seoTitle',e.target.value)}/></label>
+   <label className="wide-field">Meta description<textarea disabled={busy} maxLength={300} value={config.seoDescription} onChange={e=>patch('seoDescription',e.target.value)}/></label>
    <button className="main" disabled={busy||!dirty}>Save settings</button>
   </div></form>
   <form className="editpanel" onSubmit={changePassword}><div className="panel">
    <div className="editor-section"><h2>Change admin password</h2></div>
-   <label>Current password<input required type="password" autoComplete="current-password" value={current} onChange={e=>setCurrent(e.target.value)}/></label>
-   <label>New password<input required type="password" minLength={10} maxLength={72} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
-   <label>Confirm new password<input required type="password" minLength={10} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirm(e.target.value)}/></label>
+   <label>Current password<input disabled={busy} required type="password" autoComplete="current-password" value={current} onChange={e=>setCurrent(e.target.value)}/></label>
+   <label>New password<input disabled={busy} required type="password" minLength={10} maxLength={72} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
+   <label>Confirm new password<input disabled={busy} required type="password" minLength={10} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirm(e.target.value)}/></label>
    <button className="main" type="submit" disabled={busy}>Update password</button><p role="status">{passwordStatus}</p>
   </div></form>
- </>
+ </div>
 }
