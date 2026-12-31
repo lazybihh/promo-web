@@ -1,0 +1,26 @@
+.website-card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.website-card[draggable=true]{cursor:grab}
+.website-card.dragging{opacity:.5}
+.website-card.drop-target{border-color:var(--accent-line);box-shadow:0 0 0 2px var(--accent-line)}
+.website-card .thumb{position:relative;aspect-ratio:16/9;margin:10px 10px 0;overflow:hidden;border-radius:11px;background:var(--field)}
+.website-card .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.website-card .thumb-note{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;color:var(--muted);background:var(--field)}
+.website-card .thumb-note.loading{animation:thumb-wait 1.6s ease-in-out infinite alternate}
+@keyframes thumb-wait{to{background:var(--raised)}}
+.website-card .thumb-updating{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:20px;background:#141021e6;font-size:12px}
+.website-card .card-body{display:flex;flex:1;flex-direction:column;padding:18px 20px 18px}
+.admin .website-card h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:20px;line-height:1.3}
+.admin .website-card .domain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.website-card .badges{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;min-height:26px;margin:14px 0 18px;padding:0;list-style:none}
+.website-card .badges li{padding:3px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:12px;font-weight:600}
+.website-card .badges li.live{border-color:#2f7d5b;background:#123326;color:#8ee5b9}
+.website-card .badges li.changes{border-color:#8a6a2a;background:#33280f;color:var(--warn)}
+.website-card .primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.website-card .primary-actions>*{min-height:44px}
+.website-card .card-tools{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.website-card .icon{width:40px;padding:0;background:transparent}
+.website-card .icon[aria-disabled=true]{opacity:.35;cursor:default}
+.website-card .menu{position:relative;margin-left:auto}
+.website-card .menu-list{position:absolute;right:0;bottom:calc(100% + 8px);z-index:5;display:grid;gap:2px;min-width:200px;padding:6px;background:var(--raised);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0008}
+.website-card .menu-list button{justify-content:flex-start;border-color:transparent}
+.website-card .menu-list .danger{color:var(--danger)}
