@@ -43,20 +43,20 @@ export default function Information({d,active}){
   logo:logo?<img className="i-logo" src={logo} alt={title+" logo"} onError={()=>markBroken(logo)}/>:<span className="brandInitial" aria-hidden="true">{title.slice(0,1)}</span>,
   category:d.category&&<span className="i-cat">{d.category}</span>,
   description:d.summary&&<p className="i-body">{d.summary}</p>,
-  features:d.features.some(f=>f.trim())&&<ul className="i-features">{d.features.map((f,i)=>f.trim()&&<li key={i}><Icon name={d.icons[i]||'check'}/>{f}</li>)}</ul>,
+  features:d.features.some(f=>f.trim())&&<ul className="i-features">{d.features.map((f,i)=>f.trim()&&<li key={i}><Icon name={d.icons[i]||'check'} variant={d.featureIconStyle}/>{f}</li>)}</ul>,
   actions:<div className="i-actions">{primary}{d.buttons.details&&(secondary?
    <a className="i-second" href={secondary} target="_blank" rel="noopener noreferrer">{d.buttons.details}</a>:
    <button className="i-second" onClick={d.openDetails||(()=>open())}>{d.buttons.details}</button>)}
    {(!d.buttons.details||secondary)&&<button className="read-all" onClick={()=>open()}>More info</button>}
   </div>,
-  socials:<Social links={links} edit={d.editSocials} open={()=>open()} share={visit&&d.sharing!==false?()=>open(true):null}/>,
+  socials:<Social links={links} edit={d.editSocials} open={()=>open()} share={(d.shareUrl||visit)&&d.sharing!==false?()=>open(true):null}/>,
   stats:d.stats.some(x=>x.value&&x.label)&&<dl className="i-stats">{d.stats.map((x,i)=>x.value&&x.label&&<div key={i}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
  }
  return <div ref={region} className="story" role="region" aria-label={title+' information'} tabIndex={0} key={d.info}>
   <div className={'i-block '+d.info} style={style} data-enter><Layout {...parts} features={d.heroFeatures!==false&&parts.features} stats={d.heroStats!==false&&parts.stats} d={d}/></div>
   {createPortal(<dialog className="i-dialog" ref={modal} style={style} aria-label={title+(sharing?' sharing':' details')}>
    <button className="i-close" aria-label="Close details" onClick={()=>modal.current.close()}>×</button>
-   {sharing?<Share title={title} url={visit}/>:<>
+   {sharing?<Share title={title} url={d.shareUrl||visit}/>:<>
     {parts.category}<h2>{title}</h2>
     {d.tagline&&<strong>{d.tagline}</strong>}
     {d.summary&&<p className="i-body">{d.summary}</p>}
