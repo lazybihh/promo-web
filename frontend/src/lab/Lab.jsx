@@ -2,7 +2,7 @@ import {useState,useEffect} from 'react'
 import {defaults, themes} from '../themes/presets'
 import {slides} from '@arc/shared/projects'
 import Background from '../themes/Background'
-import App from '../App'
+import App from '../PublicSite'
 import './lab.css'
 
 const ids=Object.keys(themes)
