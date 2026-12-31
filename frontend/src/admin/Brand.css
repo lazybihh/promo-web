@@ -1,0 +1,5 @@
+.word{display:flex;align-items:center;gap:10px;min-width:0;font:700 22px 'DM Sans',sans-serif;letter-spacing:-.4px}
+.word img,.word svg{flex:none;width:34px;height:34px}
+.word img{object-fit:contain}
+.word svg{color:var(--accent-line)}
+.word span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
