@@ -1,2 +1,9 @@
-/* Layout and fields come from forms.css. These separate the branding and password forms. */
-.editpanel .panel>button.main{justify-self:start}
+/* Separate branding, metadata and account controls into readable groups. */
+.settings-page{max-width:900px;margin:auto;padding-bottom:20px}
+.settings-page .editpanel .panel>button.main{justify-self:start}
+.settings-page .wide-field{grid-column:1/-1}
+.settings-page .actionbar{top:0;min-height:64px}
+.settings-page .panel{gap:16px;padding:20px}
+.settings-page .panel .editor-section:first-child{border-top:0;padding-top:0}
+.settings-page .actionbar [role=status]{flex:1;text-align:right;min-width:0;overflow-wrap:anywhere}
+@media(max-width:690px){.settings-page .panel{padding:14px}.settings-page .actionbar [role=status]{text-align:left;flex-basis:100%}.settings-page .editpanel .panel>button.main{justify-self:stretch}}
