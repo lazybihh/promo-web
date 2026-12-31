@@ -79,7 +79,7 @@ export default function Devices({data,near,active}){
  useEffect(()=>setFocus(null),[data.defaultFocus])
  useEffect(()=>{if(data.picker)setFocus(null)},[data.device,data.picker])
  const images=Object.fromEntries(kinds.map(k=>[k,data.local?.[k]||captures[data.shots[k]]||mediaUrl(data.shots[k])]))
- usePlayback(root,active,sync,focus+data.device+data.background+Object.values(data.local||{}).join(),paused||!!viewer)
+ usePlayback(root,active,sync,focus+data.device+data.background+Object.values(data.local||{}).join(),paused||!!viewer||!!data.paused,data.scrollSpeed,data.reset)
  return <div ref={root} className={'devices '+data.device+' focus-'+focus}>
   <div className="pair">
    {kinds.map(kind=><div className={'frame '+kind} key={kind}>
