@@ -36,7 +36,8 @@ export function Benefits({ s }) {
 export function Paths({ s, choose }) {
   const [index, set] = useState(0);
   if (!s.paths?.length) return null;
-  const [, title, text, key] = s.paths[index];
+  const active=Math.min(index,s.paths.length-1);
+  const [, title, text, key] = s.paths[active];
   const target = s.features.findIndex((f) => f.key === key);
   return (
     <section className="paths reveal">
@@ -51,7 +52,7 @@ export function Paths({ s, choose }) {
           {s.paths.map(([label], i) => (
             <button
               key={label}
-              aria-pressed={i === index}
+              aria-pressed={i === active}
               onClick={() => {
                 set(i);
                 const feature = s.features.findIndex(f => f.key === s.paths[i][3]);
@@ -64,7 +65,7 @@ export function Paths({ s, choose }) {
         </div>
       </div>
       <div aria-live="polite">
-        <article key={index}>
+        <article key={active}>
           <h3>{title}</h3>
           <p>{text}</p>
           {target >= 0 && (
@@ -127,9 +128,9 @@ export function FeaturePanel({ f, i, ask }) {
 export function FeatureActions({ f, ask }) {
   return (
     <div className="featureActions">
-      <button className="go" onClick={() => ask(f.title)}>
+      {ask&&<button className="go" onClick={() => ask(f.title)}>
         Ask about this <Icon name="arrow" />
-      </button>
+      </button>}
       {safe(f.url) && (
         <a target="_blank" rel="noreferrer" href={f.url}>
           {f.link} ↗
@@ -149,7 +150,7 @@ const artwork = {
   design:"M10 20h80v60H10z M10 36h80M22 28h1M30 28h1M21 48h24v21H21zM55 50h22M55 62h14"
 }
 export function FeatureScene({feature}) {
-  const path=artwork[feature.key]
+  const path=feature.icon?null:artwork[feature.key]
   return <div className="featureScene" aria-hidden="true">
     <span className="orbitLine"/>
     <div className="scenePlate">
