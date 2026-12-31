@@ -1,54 +1,57 @@
+import { useEffect, useRef, useState } from 'react'
+import './PreviewStage.css'
+
 // Live preview frame inside the editor. The parent owns the iframe ref and message sending.
-const sizes = { Desktop: [1440, 900], Tablet: [768, 1024], Phone: [390, 844] }
+// The iframe is only scaled, never moved in the tree, so view and fullscreen changes do not reload it.
+const sizes = { Desktop: [1440, 900], Tablet: [768, 1024], Mobile: [390, 844] }
 
-export default function PreviewStage({
-  frame, box, width, view, setView, mode, setMode, scrolled,
-  modal, candidate, lists, bare, setBare, showNew, setShowNew,
-  paused, setPaused, run, setRun, reset, setReset,
-  step, apply, close
-}) {
-  const [w, ht] = sizes[view]
-  const full = !!modal || mode === 'full'
-  const small = !full && (mode === 'small' || (mode === '' && scrolled))
-  const large = Math.min(560, innerHeight * (mode === 'large' && scrolled ? .4 : .6))
-  const tall = full ? innerHeight - 150 : small ? Math.min(220, innerHeight * .25) : large
-  const scale = Math.min(width / w, tall / ht)
-  // Keep the page height steady when the preview shrinks itself, so scrolling never jumps.
-  const gap = mode === '' && small ? Math.max(0, ht * Math.min(width / w, large / ht) - ht * scale) : 0
+export default function PreviewStage({ frame, paused, setPaused, resetPosition, children }) {
+  const [view, setView] = useState('Desktop')
+  const [full, setFull] = useState(false), [hidden, setHidden] = useState(false)
+  const [run, setRun] = useState(0)
+  const [box, setBox] = useState({ width: 0, height: 0 })
+  const fit = useRef()
+  const [w, base] = sizes[view]
+  // Desktop height follows the free space (720–900), so a wide box leaves less empty at the sides.
+  const h = view === 'Desktop' && box.width ? Math.round(Math.min(900, Math.max(720, w * box.height / box.width))) : base
+  const scale = Math.min(box.width / w, box.height / h)
 
-  return <>
-    <section className={'stagebox ' + (full ? 'full' : mode)}>
-      <div className="tools">
-        <b>{modal ? lists[modal][candidate?.[modal]] : 'Hero preview'}</b>
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setBox(e.contentRect))
+    ro.observe(fit.current)
+    return () => ro.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!full) return
+    const esc = e => e.key === 'Escape' && setFull(false)
+    addEventListener('keydown', esc)
+    return () => removeEventListener('keydown', esc)
+  }, [full])
+
+  return <section aria-label="Preview" className={'stagebox' + (full ? ' full' : '') + (hidden ? ' hidden' : '')}>
+    <div className="stage-tools">
+      <div role="group" aria-label="Viewport">
         {Object.keys(sizes).map(v => <button key={v} aria-pressed={v === view} onClick={() => setView(v)}>{v}</button>)}
+      </div>
+      <div role="group" aria-label="Preview controls">
         <button onClick={() => { setPaused(false); setRun(run + 1) }}>Restart</button>
         <button onClick={() => setPaused(!paused)}>{paused ? 'Resume' : 'Pause'}</button>
-        <button onClick={() => setReset(reset + 1)}>Reset position</button>
-        <button onClick={() => setMode(small ? 'large' : 'small')}>{small ? 'Enlarge' : 'Compact'}</button>
-        <button onClick={() => setMode(mode === 'hidden' ? '' : 'hidden')}>{mode === 'hidden' ? 'Show' : 'Collapse'}</button>
-        <button onClick={() => setMode(mode === 'full' ? '' : 'full')}>{mode === 'full' ? 'Close' : 'Expand'}</button>
+        <button onClick={resetPosition}>Reset position</button>
+        {children}
+        {!full && <button className="collapse" onClick={() => setHidden(!hidden)}>{hidden ? 'Show preview' : 'Collapse'}</button>}
+        <button onClick={() => setFull(!full)}>{full ? 'Exit fullscreen' : 'Fullscreen'}</button>
       </div>
-      <div ref={box} className="fit" style={{ height: mode === 'hidden' ? 0 : ht * scale }}>
-        <div style={{ width: w * scale, height: ht * scale }}>
-          <iframe
-            key={run}
-            ref={frame}
-            title="Live preview"
-            src="/admin#preview"
-            style={{ width: w, height: ht, transform: `scale(${scale})` }}
-          />
-        </div>
+    </div>
+    <div ref={fit} className="fit">
+      <div style={{ width: w * scale, height: h * scale }}>
+        <iframe
+          key={run}
+          ref={frame}
+          title="Live preview"
+          src="/admin#preview"
+          style={{ width: w, height: h, transform: `scale(${scale})` }}
+        />
       </div>
-      {modal && <div className="tools">
-        <button onClick={() => step(-1)}>Previous</button>
-        <button onClick={() => step(1)}>Next</button>
-        {modal === 'background' && <button onClick={() => setBare(!bare)}>{bare ? 'Show my content' : 'Background only'}</button>}
-        <button aria-pressed={!showNew} onClick={() => setShowNew(false)}>Current</button>
-        <button aria-pressed={showNew} onClick={() => setShowNew(true)}>Candidate</button>
-        <button className="main" onClick={apply}>Apply</button>
-        <button onClick={close}>Cancel</button>
-      </div>}
-    </section>
-    <div style={{ height: gap }} />
-  </>
+    </div>
+  </section>
 }
