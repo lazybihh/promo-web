@@ -2,7 +2,7 @@ import {useRef,useEffect,useMemo} from 'react'
 import Background from '../themes/Background'
 import {palette} from '../information/settings'
 import { guides } from './content'
-import { mediaUrl } from '../lib/api'
+import { mediaUrl } from '../services/api'
 import {defaults} from '../themes/presets'
 import {sites as profiles} from './content'
 import DetailView from './DetailView'
@@ -25,6 +25,8 @@ export default function DetailsPage({ id, sites, close }) {
   }, [])
   const site = sites.find((s) => s.id === id)
   const profile = useMemo(()=>({...profiles.find(p=>p.id===id),name:site.name,logo:mediaUrl(site.local?.logo||site.logo||profiles.find(p=>p.id===id)?.logo),url:site.url,socials:site.showSocials===false?[]:site.socials||[]}),[site,id])
+  const picked=['showcase','explorer','editorial'].indexOf(site.detailLayout)
+  const layout=picked<0?guides[id].layout:picked
   const c=defaults[site.background]
   const light=h=>parseInt(h.slice(1,3),16)+parseInt(h.slice(3,5),16)+parseInt(h.slice(5,7),16)>382
   const theme=light(site.theme.bg)===light(c.base)?site.theme:{bg:c.base,ink:c.ink,accent:c.accent,onAccent:c.base}
@@ -43,7 +45,7 @@ export default function DetailsPage({ id, sites, close }) {
       }}
     >
       <div className="bg"><Background id={site.background} active /></div>
-      <DetailView key={id} s={profile} layout={guides[id].layout} back={close}/>
+      <DetailView key={id+layout} s={profile} layout={layout} back={close}/>
     </dialog>
   )
 }
