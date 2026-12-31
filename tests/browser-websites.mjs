@@ -1,0 +1,161 @@
+/* Websites page journeys. Run ONLY on a fresh disposable database, with backend and frontend running.
+   Needs ADMIN_EMAIL and ADMIN_PASSWORD; optional PORT, FRONTEND_URL, CHROMIUM_PATH, SHOTS (screenshot folder). */
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const base='http://localhost:'+(process.env.PORT||4000)
+const front=(process.env.FRONTEND_URL||'http://localhost:5173').replace(/\/+$/,'')
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
+const context=await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'})
+const page=await context.newPage()
+page.setDefaultTimeout(30000)
+const errors=[];page.on('pageerror',e=>errors.push(e.message))
+let answer=true
+page.on('dialog',d=>answer?d.accept():d.dismiss())
+const pass=m=>console.log('PASS',m)
+const button=name=>page.getByRole('button',{name,exact:true})
+const cards=page.locator('article.website-card')
+const card=slug=>page.locator(`article[data-slug="${slug}"]`)
+const all=async()=>(await context.request.get(base+'/api/admin/websites')).json()
+const publicSlugs=async()=>(await (await context.request.get(base+'/api/public/site')).json()).map(w=>w.slug)
+const slugs=async()=>(await all()).map(w=>w.slug)
+const until=async(check,label)=>{for(let i=0;i<60;i++){if(await check())return;await page.waitForTimeout(250)}throw new Error('Timed out: '+label)}
+const toast=text=>page.locator('.toast').getByText(text).waitFor()
+const menu=async(slug,item)=>{await card(slug).getByRole('button',{name:/^More actions/}).click();await card(slug).getByRole('button',{name:item,exact:true}).click()}
+const shot=async name=>process.env.SHOTS&&page.screenshot({path:`${process.env.SHOTS}/${name}.png`,fullPage:true})
+
+try{
+ await page.goto(front+'/admin')
+ await page.getByLabel('Email').fill(process.env.ADMIN_EMAIL)
+ await page.getByLabel('Password',{exact:true}).fill(process.env.ADMIN_PASSWORD)
+ await button('Sign in').click()
+ await cards.first().waitFor()
+ assert.equal(await cards.count(),3)
+ await until(async()=>await page.locator('.thumb img').count()===3&&!(await page.locator('.thumb-note,.thumb-updating').count()),'thumbnails')
+ await shot('desktop')
+
+ // Validation, failed request, double submit, draft creation
+ await button('Add website').click()
+ await button('Create draft').click()
+ await page.getByText('Enter a website name.').waitFor()
+ await page.getByLabel('Website name').fill('   ')
+ await page.getByLabel('Website URL').fill('http://example.com')
+ await button('Create draft').click()
+ await page.getByText('Enter a website name.').waitFor()
+ await page.getByText('Enter a full address that starts with https://').waitFor()
+ await shot('create-errors')
+ await page.getByLabel('Website name').fill('Disposable')
+ await page.getByLabel('Website URL').fill('https://disposable.example.com')
+ await page.route('**/api/admin/websites',r=>r.request().method()==='POST'?r.abort():r.continue())
+ await button('Create draft').click()
+ await page.getByText('Could not reach the server').waitFor()
+ assert.equal(await page.getByLabel('Website name').inputValue(),'Disposable')
+ await page.unroute('**/api/admin/websites')
+ let posts=0
+ await page.route('**/api/admin/websites',async r=>{if(r.request().method()==='POST'){posts++;await new Promise(f=>setTimeout(f,800))}await r.continue()})
+ await page.locator('form.create button.main').dblclick()
+ await page.getByRole('heading',{name:'Disposable',level:1}).waitFor()
+ await page.unroute('**/api/admin/websites')
+ assert.equal(posts,1)
+ const made=(await all()).find(w=>w.draft.title==='Disposable'),slug=made.slug
+ assert.equal(made.visible,false);assert.equal(made.published,null)
+ assert(!(await publicSlugs()).includes(slug))
+ pass('validation, failed create keeps input, single submit, unpublished draft opens editor')
+ await button('Back to Websites').click()
+ await card(slug).getByText('Unpublished',{exact:true}).waitFor()
+
+ // Search and filters
+ const search=page.getByLabel('Search by name or domain')
+ await search.fill('DISPOSABLE.example');assert.equal(await cards.count(),1)
+ await search.fill('webm');assert.equal(await cards.count(),1)
+ await search.fill('zzz');await page.getByRole('heading',{name:'Nothing matches'}).waitFor()
+ await button('Show all websites').click();assert.equal(await cards.count(),4)
+ await button('Published 3').click();assert.equal(await cards.count(),3)
+ await button('Unpublished 1').click();assert.equal(await cards.count(),1)
+ assert.equal(await card(slug).getByRole('button',{name:/^Move .* earlier$/}).getAttribute('aria-disabled'),'true')
+ await button('All 4').click()
+ pass('search by name and domain, status filters, empty result, reorder locked while filtered')
+
+ // Reorder by arrows and by dragging
+ await card(slug).getByRole('button',{name:'Move Disposable earlier'}).click()
+ await toast('Order saved.')
+ assert.equal((await slugs()).indexOf(slug),2)
+ await until(()=>page.evaluate(()=>document.activeElement.dataset.move==='-1'),'focus stays on arrow')
+ const first=(await slugs())[0]
+ await card(slug).locator('.thumb').dragTo(card(first).locator('.thumb'))
+ await until(async()=>(await slugs())[0]===slug,'drag reorder')
+ await page.reload();await cards.first().waitFor()
+ assert.equal(await cards.first().getAttribute('data-slug'),slug)
+ await page.route('**/api/admin/order',r=>r.fulfill({status:500,contentType:'application/json',body:'{"error":"Test write failure"}'}))
+ await card(slug).getByRole('button',{name:'Move Disposable later'}).click()
+ await page.getByRole('alert').getByText('Test write failure').waitFor()
+ assert.equal((await slugs())[0],slug)
+ await page.unroute('**/api/admin/order')
+ pass('arrow and drag reorder persist; failed write is reported and order kept')
+
+ // Menu keyboard behaviour, publish, draft changes, unpublish
+ await card(slug).getByRole('button',{name:'More actions for Disposable'}).press('Enter')
+ await card(slug).getByRole('button',{name:'Delete'}).waitFor()
+ await shot('menu')
+ await page.keyboard.press('Escape')
+ assert.equal(await card(slug).locator('.menu-list').count(),0)
+ await menu(slug,'Publish');await toast('Published Disposable.')
+ assert((await publicSlugs()).includes(slug))
+ let site=(await all()).find(w=>w.slug===slug)
+ const saved=await context.request.post(base+'/api/admin/websites/'+slug+'/draft',{headers:{'x-arc':'1'},data:{revision:site.revision,config:{...site.draft,summary:'A newer draft.'}}})
+ assert.equal(saved.status(),200)
+ await page.reload();await card(slug).getByText('Unpublished changes').waitFor()
+ await shot('draft-changes')
+ await menu(slug,'Publish changes');await toast('Published Disposable.')
+ await until(async()=>!(await card(slug).getByText('Unpublished changes').count()),'changes cleared')
+ answer=false;await menu(slug,'Unpublish');assert((await publicSlugs()).includes(slug))
+ answer=true;await menu(slug,'Unpublish');await toast('Unpublished Disposable.')
+ assert(!(await publicSlugs()).includes(slug))
+ pass('menu closes on Escape; publish, publish changes and confirmed unpublish')
+
+ // Duplicate, failed refresh, delete
+ await menu(slug,'Duplicate');await toast('Duplicated Disposable as a new draft.')
+ const copy=(await all()).find(w=>w.draft.title==='Disposable copy')
+ assert.equal(copy.visible,false)
+ await page.route('**/api/admin/websites',r=>r.fulfill({status:500,contentType:'application/json',body:'{"error":"Test load failure"}'}))
+ await menu(copy.slug,'Duplicate')
+ await page.getByText('Test load failure').waitFor()
+ assert.equal(await cards.count(),5)
+ await page.unroute('**/api/admin/websites')
+ await button('Try again').click();await until(async()=>await cards.count()===6,'retry')
+ answer=false;await menu(copy.slug,'Delete');assert((await slugs()).includes(copy.slug))
+ answer=true;await menu(copy.slug,'Delete');await card(copy.slug).waitFor({state:'detached'})
+ assert(!(await slugs()).includes(copy.slug))
+ pass('duplicate; failed refresh keeps the list; delete needs confirmation')
+
+ // Thumbnail failure states
+ await page.route('**/api/admin/thumbs/**',r=>r.fulfill({status:404}))
+ await page.reload();await card('webmok').getByText('Thumbnail unavailable').waitFor()
+ await page.unroute('**/api/admin/thumbs/**')
+ pass('missing thumbnail shows a fallback')
+
+ // Responsive layout
+ await page.reload();await cards.first().waitFor()
+ for(const [width,columns] of [[1920,3],[1366,3],[1024,2],[768,2],[390,1],[320,1]]){
+  await page.setViewportSize({width,height:800});await page.waitForTimeout(300)
+  const layout=await page.evaluate(()=>({columns:new Set([...document.querySelectorAll('.website-card')].map(e=>Math.round(e.getBoundingClientRect().x))).size,overflow:document.documentElement.scrollWidth-innerWidth}))
+  assert.deepEqual(layout,{columns,overflow:0},'width '+width)
+  const top=await cards.evaluateAll(list=>list.filter(e=>Math.abs(e.getBoundingClientRect().y-list[0].getBoundingClientRect().y)<2).map(e=>Math.round(e.getBoundingClientRect().height)))
+  assert.equal(new Set(top).size,1,'equal heights at '+width)
+  await cards.last().getByRole('button',{name:/^More actions/}).click()
+  const box=await cards.last().locator('.menu-list').boundingBox()
+  assert(box.x>=0&&box.x+box.width<=width,'menu inside screen at '+width)
+  await page.keyboard.press('Escape')
+  await shot('w'+width)
+ }
+ pass('3, 2 and 1 columns with no overflow at 1920 to 320px')
+
+ // Empty showcase
+ await page.setViewportSize({width:1366,height:768})
+ for(const s of await slugs())await context.request.post(base+'/api/admin/websites/'+s+'/delete',{headers:{'x-arc':'1'},data:{}})
+ await page.reload();await page.getByRole('heading',{name:'Your showcase is empty'}).waitFor()
+ await shot('empty')
+ await button('Add your first website').click();await page.getByLabel('Website name').waitFor()
+ pass('empty showcase offers creation')
+ assert.deepEqual(errors,[])
+ pass('no page errors')
+}finally{await browser.close()}
