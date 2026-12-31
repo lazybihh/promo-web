@@ -1,6 +1,6 @@
 import Editor from './Editor'
 import {names} from '../information/settings'
-import App from '../App'
+import App from '../PublicSite'
 import {useState} from 'react'
 import {themes, withTheme} from '../themes/presets'
 import {slides} from '@arc/shared/projects'
