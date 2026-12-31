@@ -1,3 +1,4 @@
+import { platformIcon } from '../../../shared/socialPlatforms.js'
 import Icon from './Icon'
 import {useState} from 'react'
 
@@ -6,7 +7,7 @@ export function Social({links,edit,all,open,share}){
  if(!links.length&&!edit&&!share)return null
  return <nav className="connect" aria-label="Social links and sharing">
   {items.length>0&&<div className="i-social">
-   {items.map(({label,url},i)=><a key={i} aria-label={label} title={label} href={url} target="_blank" rel="noopener noreferrer"><Icon name={label.trim().toLowerCase()}/>{all&&<span>{label}</span>}</a>)}
+   {items.map((item,i)=><a key={i} aria-label={item.label} title={item.label} href={item.url} target="_blank" rel="noopener noreferrer"><Icon name={platformIcon(item)}/>{all&&<span>{item.label}</span>}</a>)}
   </div>}
   {!all&&links.length>4&&<button onClick={open} aria-label="All social profiles">+{links.length-4}</button>}
   {edit&&<button className="edit-social" title="Edit social profiles" aria-label="Edit social profiles" onClick={edit}><Icon name="plus"/>{!items.length&&'Add socials'}</button>}
