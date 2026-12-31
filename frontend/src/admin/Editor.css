@@ -1,28 +1,32 @@
-/* Workspace: preview above the controls, or beside them on wide screens. */
+/* One editor workspace for Design, Content, Detail Page and Behaviour.
+   Larger screens keep the preview and controls side by side; phones stack. */
 .admin main.wrap:has(>.editor){padding-top:0}
-.editor .workspace{display:flex;flex-direction:column;gap:16px}
+.editor .workspace{display:flex;flex-direction:column;gap:12px}
 .editor .editpanel{margin-top:0;min-width:0}
-@media(min-width:1100px){
+.editor .panel{grid-template-columns:minmax(0,1fr);padding:16px}
+.editor .sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 14px 0}
+.editor .sections button{min-height:40px;font-size:12px;padding:6px 9px}
+@media(min-width:960px){
  .admin main.wrap:has(>.editor){width:min(1800px,96%);padding-bottom:12px}
- .editor .workspace{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start}
- .editor .panel{grid-template-columns:minmax(0,1fr)}
- .admin .editor .panel :is(input,textarea,select){scroll-margin-top:90px}
+ .editor .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,38%);align-items:stretch;height:calc(100dvh - 160px);min-height:360px;gap:12px}
+ .editor .workspace .stagebox:not(.full){position:static;height:auto;min-height:0}
+ .editor .workspace .stagebox:not(.full) .fit{flex:1;height:auto;min-height:0}
+ .editor .workspace .editpanel{min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+ .editor .workspace .tabs{position:sticky;top:0;z-index:2;background:var(--surface)}
+ .editor .workspace .tabs button{min-height:44px}
+ .editor .workspace .panel :is(input,textarea,select){scroll-margin-top:60px}
+ /* The global navigation stays available while a website is open. */
+ .admin:has(.editor)>.top{position:sticky;top:0;z-index:5}
+ .admin:has(.editor)>.top>.wrap{width:min(1800px,96%);min-height:58px;grid-template-columns:auto minmax(0,1fr) auto;padding:5px 0;gap:8px}
+ .admin:has(.editor)>.top nav{grid-column:auto;order:0;justify-self:center;padding:3px}
+ .admin:has(.editor)>.top nav button,.admin:has(.editor)>.top .account>*{min-height:34px;padding:0 9px;font-size:12px}
+ .admin:has(.editor)>.top .account{gap:5px}
+ .admin .editor-toolbar{top:60px}
+}
+@media(max-width:690px){
+ .editor .panel{padding:14px}
 }
 
-/* Design presets: large preview above one compact strip. */
-.picking .editpanel .tabs button{min-height:34px}
-.picking .editpanel .panel{display:block;padding:6px 10px}
-.picking .editpanel .sections{padding:0}
-@media(min-width:700px){
- .picking .editpanel{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:center}
- .picking .editpanel .tabs{grid-column:1/-1}
- .picking .editpanel .sections{grid-template-columns:1fr 1fr;gap:4px;padding:6px 0 6px 10px}
- .admin .picking .sections button{min-height:32px;padding:2px 8px}
- .picking .sections small{display:none}
-}
-@media(min-width:1100px){
- .admin:has(.editor)>.top{display:none}
- .editor .workspace.picking{display:flex;flex-direction:column;align-items:stretch;gap:8px;height:calc(100vh - 78px);min-height:500px}
- .picking .stagebox{position:static;flex:1;height:auto;min-height:0}
- .picking .editpanel{flex:none}
-}
+/* Keep content scrollable without reserving a visible scrollbar gutter. */
+.admin .editor :is(.editpanel,.tabs,.platform-grid,.feature-grid,.detail-icon-grid,.stage-tools [role=group]){scrollbar-width:none}
+.admin .editor :is(.editpanel,.tabs,.platform-grid,.feature-grid,.detail-icon-grid,.stage-tools [role=group])::-webkit-scrollbar{display:none}
