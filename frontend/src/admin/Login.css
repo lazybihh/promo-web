@@ -5,3 +5,7 @@
 .login label{display:grid;gap:6px;font-weight:600}
 .login input{width:100%;min-width:0;padding:11px}
 .login button{min-height:44px;margin-top:4px}
+
+.login .password-field{display:flex;position:relative;align-items:center}
+.login .password-field input{padding-right:48px}
+.admin.login .password-field button{position:absolute;right:5px;padding:0;width:36px;min-height:34px;margin:0;border-color:transparent;background:transparent}
