@@ -6,11 +6,18 @@
 .editpanel{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px;align-items:start}
 .panel label{display:grid;gap:7px;font-weight:600;font-size:14px}
-.panel input,.panel textarea,.panel select{width:100%;min-width:0;padding:10px;scroll-margin-top:420px}
+.panel input:not([type=checkbox]),.panel textarea,.panel select{width:100%;min-width:0;padding:10px;scroll-margin-top:420px}
 .panel textarea{min-height:90px}
 .panel fieldset{display:grid;gap:10px;border:1px solid var(--line);border-radius:10px;padding:14px}
-.panel label.check{display:flex;grid-column:1/-1}
-.panel .check input{width:auto;accent-color:var(--accent)}
+/* Native, keyboard-accessible checkbox rows shared by every admin form. */
+.admin .panel label.check-row{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;justify-items:start;gap:10px;grid-column:1/-1;min-width:0;min-height:36px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-size:13px;line-height:1.4;cursor:pointer}
+.admin .panel .check-row input[type=checkbox]{appearance:auto;accent-color:var(--accent);width:18px;height:18px;min-width:18px;max-width:18px;margin:0;padding:0;cursor:pointer;align-self:start;justify-self:start;flex:none}
+.admin .panel .check-row>span{min-width:0;overflow-wrap:anywhere}
+.admin .panel .check-row small{display:block;margin-top:4px;font-weight:400;color:var(--muted);font-size:12px}
+.admin .panel .check-row:has(input:checked){border-color:var(--accent-line);background:var(--accent-soft)}
+.admin .panel .check-row:has(input:disabled){opacity:.6;cursor:default}
+.admin .panel .check-row input:disabled{cursor:default}
+.admin .panel .check-row:has(input:focus-visible){outline:2px solid var(--accent-line);outline-offset:2px}
 .editor-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
 .editor-section h2{margin-bottom:12px}
 @media(max-width:690px){.actionbar{position:static}.panel{grid-template-columns:1fr}}
